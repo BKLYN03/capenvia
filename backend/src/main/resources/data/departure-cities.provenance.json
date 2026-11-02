@@ -1,0 +1,44 @@
+{
+  "provider": "GeoNames",
+  "downloadedAtUtc": "2026-10-30T13:52:28.785623+00:00",
+  "sourceUrls": [
+    "https://download.geonames.org/export/dump/cities5000.zip",
+    "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+    "https://download.geonames.org/export/dump/readme.txt"
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "coverage": "cities5000, pays proposés par CapEnvia ; lieux habités seulement",
+  "includedFeatureCodes": [
+    "PPL",
+    "PPLA",
+    "PPLA2",
+    "PPLA3",
+    "PPLA4",
+    "PPLA5",
+    "PPLC",
+    "PPLG"
+  ],
+  "countsByCountry": {
+    "FR": 1938,
+    "BE": 686,
+    "CH": 297,
+    "CA": 660,
+    "US": 7097,
+    "MA": 305
+  },
+  "total": 10983,
+  "missingRegionNamesByCountry": {},
+  "excludedFeatureCountsByCountry": {
+    "CA": 674,
+    "CH": 57,
+    "FR": 138,
+    "MA": 4,
+    "US": 460
+  },
+  "sha256": {
+    "cities5000.zip": "ca7b98f4f97cd5c034bf819a42d129c88085b32b90969f4f322471834162deec",
+    "admin1CodesASCII.txt": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+    "departure-cities.tsv": "60468d4854e399d17c9b68a29a97034d83d96e9120337a07be84c6c3d454c5e2"
+  }
+}

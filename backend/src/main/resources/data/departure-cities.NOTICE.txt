@@ -1,0 +1,12 @@
+CapEnvia — référentiel des villes de départ
+Source : GeoNames — https://www.geonames.org/
+Licence : Creative Commons Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+Sources : https://download.geonames.org/export/dump/cities5000.zip
+https://download.geonames.org/export/dump/admin1CodesASCII.txt
+https://download.geonames.org/export/dump/readme.txt
+Téléchargé le : 2026-10-30T13:52:28.785623+00:00
+Adaptations : filtrage aux six pays proposés et aux codes de lieux habités,
+sélection des colonnes, ajout du nom de région et regroupement des alias.
+Couverture : villes de cities5000 (> 5 000 habitants ou certains chefs-lieux).
+Ce n'est pas la liste de toutes les communes. Données fournies sans garantie.
+Une ville n'est ni un aéroport ni une estimation de transport.

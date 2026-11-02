@@ -1,0 +1,133 @@
+.root {
+  min-width: 0;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.count,
+.legend,
+.note {
+  margin: 0;
+  color: #68576f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.toggle,
+.choice {
+  min-height: 44px;
+  border: 1px solid #927e9b;
+  border-radius: 8px;
+  color: #371847;
+  font: inherit;
+  cursor: pointer;
+}
+.toggle {
+  padding: 12px 18px;
+  background: #371847;
+  color: #fff;
+  font-weight: 600;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.mapColumn {
+  position: sticky;
+  top: 112px;
+  min-width: 0;
+}
+.legend {
+  margin-top: 12px;
+}
+.side {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-color: #d8cbdd;
+  background: #fff;
+  text-align: left;
+}
+.choice[aria-pressed="true"] {
+  border-color: #794b94;
+  background: #f3edf8;
+}
+.number {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border: 1px solid #d8cbdd;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.choice[aria-pressed="true"] .number {
+  background: #371847;
+  color: #fff;
+  border-color: #371847;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.unlocated {
+  flex: 0 0 auto;
+  color: #68576f;
+  font-size: 12px;
+}
+.note {
+  padding-left: 12px;
+  border-left: 2px solid #d8cbdd;
+}
+.root .link {
+  align-self: flex-start;
+  color: #371847;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.toggle:hover,
+.choice:hover {
+  box-shadow: 0 2px 8px #37184718;
+}
+.toggle:focus-visible,
+.choice:focus-visible,
+.link:focus-visible {
+  outline: 3px solid #794b94;
+  outline-offset: 3px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .mapColumn { position: static; }
+}

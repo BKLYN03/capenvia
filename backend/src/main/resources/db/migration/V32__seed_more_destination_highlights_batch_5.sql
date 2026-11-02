@@ -1,0 +1,276 @@
+WITH highlight_seed (
+    destination_slug,
+    name,
+    type,
+    short_description,
+    image_url,
+    image_alt,
+    credit_label,
+    credit_url,
+    best_for_tags,
+    cost_level,
+    visit_duration,
+    position
+) AS (
+    VALUES
+    -- Essaouira
+    (
+        'essaouira',
+        'Médina d’Essaouira',
+        'Centre historique',
+        'Une médina blanche et bleue, plus douce que Marrakech, entre ruelles, artisanat, remparts et lumière atlantique.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Culture, calme, balade',
+        'Gratuit / variable',
+        '2 à 3 h',
+        0
+    ),
+    (
+        'essaouira',
+        'Port de pêche',
+        'Port vivant',
+        'Un port animé avec barques bleues, filets, mouettes et scènes de pêche pour sentir le rythme maritime de la ville.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Vie locale, photographie, mer',
+        'Gratuit',
+        '45 min à 1 h',
+        1
+    ),
+    (
+        'essaouira',
+        'Plage d’Essaouira',
+        'Plage ventée',
+        'Une longue plage atlantique idéale pour marcher, respirer et observer les kitesurfs quand le vent se lève.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Plage, calme, marche',
+        'Gratuit',
+        '1 à 2 h',
+        2
+    ),
+
+    -- Mascate
+    (
+        'mascate',
+        'Grande Mosquée du Sultan Qaboos',
+        'Monument religieux',
+        'Un monument majeur de Mascate, connu pour ses volumes paisibles, ses détails raffinés et son immense salle de prière.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Culture, architecture, spiritualité',
+        'Gratuit',
+        '1 à 2 h',
+        0
+    ),
+    (
+        'mascate',
+        'Mutrah Corniche',
+        'Front de mer',
+        'Une promenade au bord de l’eau entre montagnes, boutres, façades blanches et ambiance portuaire.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Balade, vue, vie locale',
+        'Gratuit',
+        '1 à 2 h',
+        1
+    ),
+    (
+        'mascate',
+        'Souk de Mutrah',
+        'Souk traditionnel',
+        'Un souk couvert pour explorer encens, tissus, bijoux, parfums et objets omanais dans une ambiance dense mais accessible.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Shopping, culture, vie locale',
+        'Gratuit / achats variables',
+        '1 à 2 h',
+        2
+    ),
+
+    -- Medellín
+    (
+        'medellin',
+        'Comuna 13',
+        'Quartier transformé',
+        'Un quartier connu pour ses fresques, ses escaliers mécaniques et son récit de transformation urbaine.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Street art, culture, vie locale',
+        'Gratuit / visite guidée variable',
+        '2 à 3 h',
+        0
+    ),
+    (
+        'medellin',
+        'Metrocable',
+        'Transport panoramique',
+        'Un trajet en téléphérique urbain pour voir Medellín depuis les hauteurs et comprendre sa géographie de vallée.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Vue, city break, vie locale',
+        'Payant faible',
+        '1 à 2 h',
+        1
+    ),
+    (
+        'medellin',
+        'Jardin botanique',
+        'Parc urbain',
+        'Un espace vert agréable pour ralentir, marcher entre les plantes tropicales et faire une pause au nord de la ville.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Nature, calme, balade',
+        'Gratuit',
+        '1 à 2 h',
+        2
+    ),
+
+    -- Santiago
+    (
+        'santiago',
+        'Cerro San Cristóbal',
+        'Point de vue',
+        'Une colline emblématique pour voir Santiago, les quartiers et, par temps clair, la cordillère des Andes.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Vue, nature, marche',
+        'Gratuit / transport variable',
+        '1 à 3 h',
+        0
+    ),
+    (
+        'santiago',
+        'Barrio Lastarria',
+        'Quartier culturel',
+        'Un quartier central avec cafés, librairies, musées, terrasses et ambiance agréable en fin de journée.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Culture, gastronomie, balade',
+        'Gratuit / variable',
+        '1 à 2 h',
+        1
+    ),
+    (
+        'santiago',
+        'La Chascona',
+        'Maison-musée',
+        'Une maison de Pablo Neruda transformée en musée, utile pour une pause littéraire et intime dans la ville.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Culture, littérature, musée',
+        'Payant',
+        '1 à 2 h',
+        2
+    ),
+
+    -- Tel Aviv
+    (
+        'tel-aviv',
+        'Promenade de Tel Aviv',
+        'Front de mer',
+        'Une longue promenade au bord de la Méditerranée, idéale pour marcher, courir, observer les plages et sentir le rythme local.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Plage, balade, vie locale',
+        'Gratuit',
+        '1 à 2 h',
+        0
+    ),
+    (
+        'tel-aviv',
+        'Jaffa',
+        'Quartier historique',
+        'Un ancien port aux ruelles de pierre, galeries, vues sur la mer et atmosphère plus historique que le centre moderne.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Culture, histoire, vue',
+        'Gratuit / variable',
+        '1 à 2 h',
+        1
+    ),
+    (
+        'tel-aviv',
+        'Carmel Market',
+        'Marché vivant',
+        'Un marché dense pour goûter, acheter, observer la vie quotidienne et traverser l’énergie culinaire de Tel Aviv.',
+        NULL,
+        NULL,
+        NULL,
+        NULL,
+        'Gastronomie, marché, vie locale',
+        'Gratuit / achats variables',
+        '1 à 2 h',
+        2
+    )
+)
+INSERT INTO destination_highlights (
+    destination_id,
+    name,
+    type,
+    short_description,
+    image_url,
+    image_alt,
+    credit_label,
+    credit_url,
+    best_for_tags,
+    cost_level,
+    visit_duration,
+    position
+)
+SELECT
+    d.id,
+    hs.name,
+    hs.type,
+    hs.short_description,
+    hs.image_url,
+    hs.image_alt,
+    hs.credit_label,
+    hs.credit_url,
+    hs.best_for_tags,
+    hs.cost_level,
+    hs.visit_duration,
+    hs.position
+FROM highlight_seed hs
+JOIN destinations d ON d.slug = hs.destination_slug
+ON CONFLICT (destination_id, name) DO UPDATE SET
+    type = EXCLUDED.type,
+    short_description = EXCLUDED.short_description,
+    image_url = EXCLUDED.image_url,
+    image_alt = EXCLUDED.image_alt,
+    credit_label = EXCLUDED.credit_label,
+    credit_url = EXCLUDED.credit_url,
+    best_for_tags = EXCLUDED.best_for_tags,
+    cost_level = EXCLUDED.cost_level,
+    visit_duration = EXCLUDED.visit_duration,
+    position = EXCLUDED.position,
+    updated_at = now();

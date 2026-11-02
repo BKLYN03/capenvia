@@ -1,0 +1,259 @@
+.wrapper {
+  min-width: 0;
+  width: 100%;
+  color: #371847;
+  font: inherit;
+}
+.frame {
+  position: relative;
+  height: 420px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #cdbfd4;
+  border-radius: 8px;
+  background: #fff8f2;
+}
+.compact .frame {
+  height: 280px;
+}
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+.canvas[hidden] {
+  display: none;
+}
+.overlay,
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: #faf7fc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.fallback {
+  min-height: 240px;
+  border: 1px dashed #b7a4c1;
+  border-radius: 8px;
+}
+.overlay p,
+.fallback p {
+  margin: 0;
+  max-width: 42ch;
+  color: #68576f;
+}
+.overlay strong,
+.fallback strong {
+  font-size: 16px;
+}
+.overlay button,
+.recenter {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #927e9b;
+  border-radius: 8px;
+  background: #fff;
+  color: #371847;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.recenter {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  box-shadow: 0 1px 3px #37184718;
+}
+.marker {
+  display: block;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+button.marker {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.markerGraphic {
+  display: block;
+  width: 44px;
+  height: 48px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #37184738);
+}
+
+.markerShape {
+  fill: #fff;
+  stroke: #371847;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.markerLabel {
+  fill: #371847;
+  font: 700 14px Inter, Arial, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.markerDot {
+  fill: #fff;
+}
+
+.marker.selected {
+  z-index: 2;
+}
+
+.marker.selected .markerShape,
+.marker[role="img"] .markerShape {
+  fill: #371847;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.marker.selected .markerLabel {
+  fill: #fff;
+}
+
+button.marker:hover .markerShape {
+  stroke-width: 3;
+}
+
+button.marker:focus-visible {
+  outline: 2px solid #371847;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.userMarker {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #0f766e;
+  box-shadow:
+    0 0 0 6px #0f766e26,
+    0 1px 4px #37184733;
+}
+
+@media (forced-colors: active) {
+  .markerShape {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .markerLabel {
+    fill: CanvasText;
+  }
+
+  .marker.selected .markerShape,
+  .marker[role="img"] .markerShape {
+    fill: Highlight;
+    stroke: CanvasText;
+  }
+
+  .marker.selected .markerLabel,
+  .markerDot {
+    fill: HighlightText;
+  }
+
+  button.marker:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .userMarker {
+    background: Highlight;
+    border-color: Canvas;
+    outline: 1px solid CanvasText;
+  }
+}
+.warning {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #d8b790;
+  border-radius: 8px;
+  background: #fff4e6;
+  color: #663916;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.provider {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 98px;
+  min-height: 44px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 4px;
+}
+.provider img {
+  width: 86px;
+  height: 24px;
+  object-fit: contain;
+}
+.wrapper :is(button, a):focus-visible {
+  outline: 3px solid #7843cf;
+  outline-offset: 3px;
+}
+.canvas :global(.maplibregl-ctrl-attrib) {
+  font:
+    12px/1.5 Arial,
+    sans-serif;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.canvas :global(.maplibregl-ctrl-group) button {
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 899px) {
+  .frame {
+    height: 360px;
+  }
+}
+@media (max-width: 599px) {
+  .frame {
+    height: 320px;
+  }
+  .compact .frame {
+    height: 260px;
+  }
+  .overlay,
+  .fallback {
+    padding: 20px;
+  }
+  .recenter {
+    top: 8px;
+    left: 8px;
+  }
+}
+
+.marker:not(button) {
+  min-width: 44px;
+  cursor: default;
+}
