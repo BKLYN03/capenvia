@@ -66,11 +66,11 @@ function HighlightCard({
       <h3>{highlight.name}</h3>
 
       {highlight.shortDescription && (
-        <p className="dd-muted">{highlight.shortDescription}</p>
+        <p className="dd-muted dd-highlight-description">{highlight.shortDescription}</p>
       )}
 
       {tags.length > 0 && (
-        <div className="dd-tags">
+        <div className="dd-tags dd-highlight-tags">
           {tags.map((tag) => (
             <span className="dd-tag" key={tag}>{tag}</span>
           ))}
@@ -88,11 +88,11 @@ function HighlightCard({
         </dl>
       )}
 
-      {note && <p className={styles.note}>{note}</p>}
+      {note && <p className={`${styles.note} dd-highlight-note`}>{note}</p>}
 
       {mapUrl && (
         <a
-          className={styles.link}
+          className={`${styles.link} dd-highlight-link`}
           href={mapUrl}
           target="_blank"
           rel="noreferrer"

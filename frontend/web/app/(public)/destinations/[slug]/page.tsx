@@ -34,7 +34,7 @@ export const dynamic = "force-dynamic";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ fromSession?: string }>;
+  searchParams?: Promise<{ fromSession?: string; returnTo?: string }>;
 };
 
 const CONTINENTS: Record<string, string> = {
@@ -269,7 +269,7 @@ function BudgetProfiles({
                 <span> / jour</span>
               </p>
             ) : (
-              <p className="dd-small dd-muted">
+              <p className="dd-small dd-muted dd-budget-price-missing">
                 Montant type à préciser
               </p>
             )}
@@ -433,8 +433,18 @@ export default async function PublicDestinationDetailPage({
     ? `/recommendations/${encodeURIComponent(fromSession)}`
     : null;
 
-  const backHref =
-    resultsHref ?? "/destinations/all";
+  // Never redirect to an arbitrary URL supplied in the query string.
+  let catalogHref = "/destinations/all";
+  try {
+    const origin = "https://capenvia.invalid";
+    const requested = new URL(resolvedSearchParams.returnTo ?? "", origin);
+    if (requested.origin === origin && requested.pathname === "/destinations/all") {
+      catalogHref = `${requested.pathname}${requested.search}`;
+    }
+  } catch {
+    // A malformed return URL falls back to the catalogue.
+  }
+  const backHref = resultsHref ?? catalogHref;
 
   const actionHref =
     resultsHref ?? "/trip-intent";
@@ -1507,6 +1517,36 @@ const DESTINATION_STYLES = `
   margin-top: auto !important;
 }
 
+/* Shared rows keep corresponding fields aligned within each row of cards. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 600px) {
+  .dd-highlights-grid > .dd-highlight {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .dd-highlights-grid .dd-highlight-top { grid-row: 1; }
+  .dd-highlights-grid .dd-highlight h3 { grid-row: 2; }
+  .dd-highlights-grid .dd-highlight-description { grid-row: 3; }
+  .dd-highlights-grid .dd-highlight-tags { grid-row: 4; }
+  .dd-highlights-grid .dd-highlight-meta { grid-row: 5; margin-top: 0 !important; }
+  .dd-highlights-grid .dd-highlight-note { grid-row: 6; }
+  .dd-highlights-grid .dd-highlight-link { grid-row: 7; }
+  .dd-budget-grid > .dd-budget-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+  .dd-budget-card-top { grid-row: 1; }
+  .dd-budget-price, .dd-budget-price-missing { grid-row: 2; }
+  .dd-budget-euro { grid-row: 3; margin-top: 0 !important; }
+  .dd-budget-range { grid-row: 4; }
+  .dd-budget-assumptions { grid-row: 5; margin-top: 0 !important; }
+  }
+}
+
 .dd-budget-footnote {
   margin-top: 16px !important;
 }
@@ -1625,7 +1665,7 @@ const DESTINATION_STYLES = `
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .dd-practical-card {

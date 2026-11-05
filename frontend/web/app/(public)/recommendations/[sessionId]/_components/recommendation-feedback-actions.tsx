@@ -104,8 +104,8 @@ export function RecommendationFeedbackActions({
   }
 
   return (
-    <div className="space-y-2">
-      <p className="text-xs mb-5 font-medium text-muted-foreground">
+    <div className="flex flex-col gap-4">
+      <p className="text-xs font-medium text-muted-foreground">
         Cette suggestion vous parle ?
       </p>
 

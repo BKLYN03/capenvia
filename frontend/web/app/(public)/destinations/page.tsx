@@ -372,6 +372,20 @@ const catalogStyles = `
     background:white;
   }
 
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 700px) {
+      .catalog-grid > .catalog-card { display:grid; grid-row:span 7; grid-template-rows:subgrid; align-items:start; }
+      .catalog-card > header { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; align-items:start; }
+      .catalog-card > header > h3 { grid-row:1; }
+      .catalog-card > header > p { grid-row:2; }
+      .catalog-card > .catalog-tagline { grid-row:3; }
+      .catalog-card > .catalog-overview { grid-row:4; }
+      .catalog-card > .catalog-signals { grid-row:5; }
+      .catalog-card > .catalog-tags { grid-row:6; }
+      .catalog-card > footer { grid-row:7; margin-top:0; }
+    }
+  }
+
   .catalog-card h3 a { display:inline-flex; align-items:center; min-height:44px; }
   .catalog-card h3 a:hover { text-decoration:underline; text-underline-offset:5px; }
   .catalog-meta { margin-top:4px!important; }

@@ -472,12 +472,14 @@ function ResultCard({
       className={`ce-result-card${rank === 1 ? " ce-result-first" : ""}${compact ? " ce-result-compact" : ""}`}
       aria-labelledby={`destination-${result.destinationId}`}
     >
-      <RecommendationPhoto
-        image={result.presentationImage}
-        destinationName={result.destinationName}
-        variant={compact ? "compact" : "card"}
-        eager={rank === 1}
-      />
+      <div className="ce-card-photo">
+        <RecommendationPhoto
+          image={result.presentationImage}
+          destinationName={result.destinationName}
+          variant={compact ? "compact" : "card"}
+          eager={rank === 1}
+        />
+      </div>
       <div className="ce-card-main">
         <div className="ce-card-top">
           <span
@@ -520,12 +522,12 @@ function ResultCard({
           <p>{formatRecommendationBudget(result)}</p>
         </div>
 
-        <div>
+        <div className="ce-card-desires">
           <p className="ce-label ce-small">Envies retrouvées</p>
           <MatchedTags tags={result.matchedTags} />
         </div>
 
-        <TradeoffNotice result={result} />
+        <div className="ce-card-tradeoffs"><TradeoffNotice result={result} /></div>
       </div>
 
       <div className="ce-card-bottom">
@@ -1280,6 +1282,22 @@ const RESULTS_STYLES = `
   .ce-results-grid{align-items:stretch}
   .ce-result-card{display:flex;flex-direction:column}
   .ce-card-bottom{margin-top:auto}
+}
+@supports (grid-template-rows: subgrid) {
+  @media(min-width:900px) {
+    .ce-results-grid > .ce-result-card { display:grid; grid-row:span 9; grid-template-rows:subgrid; }
+    .ce-card-photo { grid-row:1; }
+    .ce-card-main { grid-row:span 7; grid-template-rows:subgrid; align-items:start; }
+    .ce-card-top { grid-row:1; }
+    .ce-card-main > header { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; align-items:start; }
+    .ce-card-main > header > h3 { grid-row:1; }
+    .ce-card-main > header > p { grid-row:2; }
+    .ce-card-main > .ce-tagline { grid-row:4; }
+    .ce-card-main > .ce-budget { grid-row:5; }
+    .ce-card-main > .ce-card-desires { grid-row:6; }
+    .ce-card-main > .ce-card-tradeoffs { grid-row:7; }
+    .ce-card-bottom { grid-row:9; margin-top:0; align-content:start; }
+  }
 }
 @media(max-width:899px){
   .ce-results-grid{grid-template-columns:1fr}
