@@ -18,7 +18,9 @@ export default function RegisterPage() {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -28,6 +30,12 @@ export default function RegisterPage() {
     if (isSubmitting) return;
 
     setError(null);
+
+    if (password !== confirmPassword) {
+      setError("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -161,6 +169,59 @@ export default function RegisterPage() {
                 <p className="auth-help" id="auth-password-help">
                   Minimum 8 caractères.
                 </p>
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="auth-confirm-password">
+                  Confirmer le mot de passe
+                </label>
+
+                <div className="auth-password">
+                  <input
+                    id="auth-confirm-password"
+                    name="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    aria-invalid={
+                      error === "Les mots de passe ne correspondent pas."
+                        ? true
+                        : undefined
+                    }
+                    aria-describedby={
+                      error === "Les mots de passe ne correspondent pas."
+                        ? "auth-error"
+                        : undefined
+                    }
+                    value={confirmPassword}
+                    onChange={(event) => {
+                      setConfirmPassword(event.target.value);
+                      if (error === "Les mots de passe ne correspondent pas.") {
+                        setError(null);
+                      }
+                    }}
+                  />
+
+                  <button
+                    type="button"
+                    className="auth-password-toggle"
+                    onClick={() => setShowConfirmPassword((value) => !value)}
+                    aria-label={
+                      showConfirmPassword
+                        ? "Masquer la confirmation du mot de passe"
+                        : "Afficher la confirmation du mot de passe"
+                    }
+                    aria-controls="auth-confirm-password"
+                    aria-pressed={showConfirmPassword}
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff aria-hidden="true" />
+                    ) : (
+                      <Eye aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               {error && (
