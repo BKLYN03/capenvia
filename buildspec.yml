@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      java: corretto21
+  build:
+    commands:
+      - cd backend
+      - bash ./mvnw -B clean package
+      - cd "$CODEBUILD_SRC_DIR"
+      - mkdir -p capenvia-deploy-bundle
+      - cp -R backend/target/quarkus-app capenvia-deploy-bundle/
+      - cp appspec.yml capenvia-deploy-bundle/
+      - cp -R deploy capenvia-deploy-bundle/
+
+artifacts:
+  base-directory: capenvia-deploy-bundle
+  files:
+    - '**/*'

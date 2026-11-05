@@ -1,0 +1,12 @@
+version: 0.0
+os: linux
+
+files:
+  - source: /quarkus-app/
+    destination: /home/ec2-user/capenvia/codedeploy-stage/quarkus-app/
+
+hooks:
+  AfterInstall:
+    - location: deploy/deploy.sh
+      timeout: 300
+      runas: root
