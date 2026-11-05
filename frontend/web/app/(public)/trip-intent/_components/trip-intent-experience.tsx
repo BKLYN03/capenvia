@@ -60,6 +60,12 @@ import {
 import { DepartureCountryLocator } from "./departure-country-locator";
 import { DepartureCitySelector } from "./departure-city-selector";
 import { formatDepartureLabel } from "@/lib/format/departure";
+import {
+  climateSelectionGuidance,
+  isRetiredTripIntentTag,
+  isVisibleTripIntentTag,
+  selectionGuidance,
+} from "@/lib/trip-intent/tag-selection";
 
 type TravelerType = "solo" | "couple" | "family" | "friends";
 type BudgetLevel = "low" | "medium" | "high" | "premium";
@@ -442,9 +448,15 @@ export function TripIntentExperience({
 }: TripIntentExperienceProps) {
   const router = useRouter();
 
+  const initialTagIds = useMemo(
+    () => new Set(initialTripIntent?.selectedTags?.map((tag) => tag.id) ?? []),
+    [initialTripIntent]
+  );
   const selectableTags = useMemo(() => {
-    return tags.filter((tag) => !isAudienceTag(tag));
-  }, [tags]);
+    return tags.filter(
+      (tag) => !isAudienceTag(tag) && isVisibleTripIntentTag(tag, initialTagIds)
+    );
+  }, [tags, initialTagIds]);
 
   const [travelerType, setTravelerType] = useState<TravelerType | null>(() =>
     toTravelerType(initialTripIntent?.travelerType)
@@ -585,6 +597,8 @@ export function TripIntentExperience({
   const selectedTags = useMemo(() => {
     return selectableTags.filter((tag) => selectedTagIds.includes(tag.id));
   }, [selectableTags, selectedTagIds]);
+
+  const climateGuidance = climateSelectionGuidance(selectedTags);
 
   const hasNarrowSearch =
     preferredContinents.length > 0 && selectedTags.length > 0;
@@ -1020,6 +1034,19 @@ export function TripIntentExperience({
             </CardHeader>
 
             <CardContent className="space-y-6 px-5 sm:px-6">
+              {selectionGuidance(selectedTagIds.length) && (
+                <p role="status" className="rounded-xl bg-secondary/50 px-4 py-3 text-sm leading-6 text-foreground">
+                  {selectionGuidance(selectedTagIds.length)}
+                </p>
+              )}
+              {climateGuidance.length > 0 && (
+                <div role="status" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-foreground">
+                  <p className="font-semibold">À vérifier pour le climat</p>
+                  {climateGuidance.map((message) => (
+                    <p key={message} className="mt-2">{message}</p>
+                  ))}
+                </div>
+              )}
               {Object.entries(groupedTags).map(([category, categoryTags]) => (
                 <div key={category}>
                   <div className="mb-3 flex items-center gap-2">
@@ -1029,6 +1056,16 @@ export function TripIntentExperience({
 
                     <Badge variant="outline">{categoryTags.length}</Badge>
                   </div>
+
+                  {categoryTags.some((tag) =>
+                    ["petit-budget", "budget-moyen", "premium"].includes(tag.slug.toLowerCase())
+                  ) && (
+                    <p className="mb-3 text-sm leading-6 text-muted-foreground">
+                      Le budget choisi plus haut correspond à votre niveau de dépense sur place.
+                      Les tags de budget ci-dessous décrivent des caractéristiques attribuées
+                      aux destinations et influencent aussi le classement.
+                    </p>
+                  )}
 
                   <div className="flex flex-wrap gap-2">
                     {categoryTags.map((tag) => {
@@ -1059,6 +1096,9 @@ export function TripIntentExperience({
                           )}
 
                           {tag.name}
+                          {isRetiredTripIntentTag(tag) && (
+                            <span className="text-xs opacity-80">(ancien choix)</span>
+                          )}
                         </button>
                       );
                     })}
@@ -1066,6 +1106,16 @@ export function TripIntentExperience({
                 </div>
               ))}
 
+              {selectableTags.some((tag) => tag.slug.toLowerCase() === "depaysant") && (
+                <p className="text-sm leading-6 text-muted-foreground">
+                  « Dépaysant » vient de votre recherche précédente. Vous pouvez le conserver ou le retirer ; il n’est plus proposé dans les nouvelles recherches.
+                </p>
+              )}
+              {selectableTags.some((tag) => tag.slug.toLowerCase() === "sans-visa-ue") && (
+                <p className="text-sm leading-6 text-muted-foreground">
+                  « Sans visa (UE) » est un ancien choix que vous pouvez conserver ou retirer ; il n’est plus proposé dans les nouvelles recherches. Il ne garantit pas l’absence de visa : vérifiez les formalités auprès des autorités officielles selon votre passeport et votre séjour.
+                </p>
+              )}
               {Object.keys(groupedTags).length === 0 && (
                 <div className="rounded-2xl border border-dashed bg-white/70 p-5 text-sm text-muted-foreground">
                   Aucune envie sélectionnable n’est disponible pour le moment.

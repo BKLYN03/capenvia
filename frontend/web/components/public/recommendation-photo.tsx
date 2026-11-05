@@ -45,11 +45,11 @@ function Photo({ image, destinationName, variant = "card", eager = false, src }:
       {!failed && credit && (
         <figcaption style={{ padding: "5px 10px", fontSize: 12, lineHeight: 1.5,
           color: "#68576F", overflowWrap: "anywhere" }}>
-          Crédit : {creditUrl ? (
+          {/* Crédit : {creditUrl ? (
             <a href={creditUrl} target="_blank" rel="noopener noreferrer"
               referrerPolicy="no-referrer" style={{ textDecoration: "underline" }}
               aria-label={`${credit} — crédit photo, nouvel onglet`}>{credit}</a>
-          ) : credit}
+          ) : credit} */}
         </figcaption>
       )}
     </figure>

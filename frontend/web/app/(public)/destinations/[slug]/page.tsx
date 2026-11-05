@@ -903,7 +903,7 @@ export default async function PublicDestinationDetailPage({
               {hasCoordinates ? (
                 <>
                   <p className="dd-small dd-muted">Repérez la destination et ses environs avant d’organiser vos déplacements.</p>
-                  <LocationMap latitude={destination.latitude!} longitude={destination.longitude!} name={destination.name} />
+                  <LocationMap latitude={destination.latitude!} longitude={destination.longitude!} name={destination.name} lazy={false} />
                   <p className="dd-coordinates dd-small dd-muted">Coordonnées : {destination.latitude}, {destination.longitude}</p>
                 </>
               ) : (
