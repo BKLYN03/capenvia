@@ -38,7 +38,7 @@ export default function LoginPage() {
       router.push(safeNextUrl ?? "/me");
     } catch {
       const message = "Email ou mot de passe incorrect.";
-      setError(message);
+      // setError(message);
       toast.error(message, { position: "bottom-right" });
     } finally {
       setIsSubmitting(false);

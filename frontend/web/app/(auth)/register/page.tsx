@@ -32,7 +32,8 @@ export default function RegisterPage() {
     setError(null);
 
     if (password !== confirmPassword) {
-      setError("Les mots de passe ne correspondent pas.");
+      // setError("Les mots de passe ne correspondent pas.");
+      toast.error("Les mots de passe ne correspondent pas.", { position: "top-left" });
       return;
     }
 
@@ -50,8 +51,8 @@ export default function RegisterPage() {
     } catch {
       const message = "Impossible de créer ce compte.";
 
-      setError(message);
-      toast.error(message, { position: "bottom-right" });
+      // setError(message);
+      toast.error(message, { position: "top-left" });
     } finally {
       setIsSubmitting(false);
     }
@@ -319,7 +320,7 @@ const AUTH_STYLES = `
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: 100vh;
   min-height: 100svh;
-  background: #fff8f2;
+  background: #FFF8F2;
   color: #371847;
   font-family: var(--font-inter, Arial), sans-serif;
   font-size: 16px;
@@ -338,7 +339,7 @@ const AUTH_STYLES = `
 .auth-page :is(h1, h2) {
   font-family: var(--font-playfair, Georgia), serif;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -.025em;
 }
 
 .auth-page a {
@@ -359,12 +360,12 @@ const AUTH_STYLES = `
   min-height: 100svh;
   padding: 40px;
   background:
-    radial-gradient(circle at 25% 20%, #ffffff73, transparent 32%),
-    radial-gradient(circle at 80% 70%, #ffffff38, transparent 28%),
-    radial-gradient(ellipse at 8% 12%, #ffb76b24, transparent 48%),
-    radial-gradient(ellipse at 90% 18%, #7843cf14, transparent 48%),
-    radial-gradient(ellipse at 52% 90%, #f06e691a, transparent 54%),
-    #fff8f2;
+    radial-gradient(circle at 25% 20%, #FFFFFF73, transparent 32%),
+    radial-gradient(circle at 80% 70%, #FFFFFF38, transparent 28%),
+    radial-gradient(ellipse at 8% 12%, #FFB76B24, transparent 48%),
+    radial-gradient(ellipse at 90% 18%, #7843CF14, transparent 48%),
+    radial-gradient(ellipse at 52% 90%, #F06E691A, transparent 54%),
+    #FFF8F2;
 }
 
 .auth-panel-brand {
@@ -388,13 +389,13 @@ const AUTH_STYLES = `
   font-size: 24px;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -0.025em;
+  letter-spacing: -.025em;
 }
 
 .auth-tagline {
   margin-top: 4px;
   font-size: 14px;
-  color: #68576f;
+  color: #68576F;
 }
 
 .auth-panel-copy {
@@ -414,7 +415,7 @@ const AUTH_STYLES = `
   margin-top: 24px;
   font-size: 16px;
   line-height: 1.75;
-  color: #68576f;
+  color: #68576F;
 }
 
 .auth-form-side {
@@ -423,7 +424,7 @@ const AUTH_STYLES = `
   min-width: 0;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 16px 32px;
+  padding: 24px 40px;
 }
 
 .auth-back {
@@ -448,7 +449,7 @@ const AUTH_STYLES = `
   flex: 1;
   align-items: center;
   justify-content: center;
-  padding-block: 12px;
+  padding-block: 24px;
 }
 
 .auth-form-inner {
@@ -458,15 +459,15 @@ const AUTH_STYLES = `
 }
 
 .auth-form-header {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .auth-form-logo {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .auth-form-header h1 {
@@ -476,20 +477,20 @@ const AUTH_STYLES = `
 }
 
 .auth-form-header p {
-  margin-top: 8px;
+  margin-top: 12px;
   font-size: 14px;
-  line-height: 1.6;
-  color: #68576f;
+  line-height: 1.7;
+  color: #68576F;
 }
 
 .auth-form {
   display: grid;
-  gap: 14px;
+  gap: 20px;
 }
 
 .auth-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -508,33 +509,33 @@ const AUTH_STYLES = `
 
 .auth-optional,
 .auth-help {
-  font-size: 14px;
-  color: #68576f;
+  font-size: 11.5px;
+  color: #68576F;
 }
 
 .auth-field input {
   display: block;
   width: 100%;
   min-width: 0;
-  height: 48px;
-  border: 1px solid #927e9b;
+  height: 42.5px;
+  border: 1px solid #927E9B;
   border-radius: 12px;
-  background: #fff;
+  background: #FFF;
   color: #371847;
-  padding: 10px 14px;
+  padding: 12px 16px;
   outline: none;
   font-size: 16px;
   line-height: 1.5;
 }
 
 .auth-field input::placeholder {
-  color: #75667c;
+  color: #75667C;
   opacity: 1;
 }
 
 .auth-field input:focus {
-  border-color: #7843cf;
-  outline: 3px solid #7843cf24;
+  border-color: #7843CF;
+  outline: 3px solid #7843CF24;
   outline-offset: 1px;
 }
 
@@ -543,27 +544,27 @@ const AUTH_STYLES = `
 }
 
 .auth-password input {
-  padding-right: 52px;
+  padding-right: 56px;
 }
 
 .auth-password-toggle {
   position: absolute;
-  right: 2px;
-  top: 2px;
+  right: 4px;
+  top: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 35px;
+  height: 35px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  color: #68576f;
+  color: #68576F;
 }
 
 .auth-password-toggle:hover {
-  background: #f4edf7;
+  background: #F4EDF7;
   color: #371847;
 }
 
@@ -576,13 +577,13 @@ const AUTH_STYLES = `
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #fff2f1;
-  color: #a03333;
-  border: 1px solid #ce9b9b;
+  background: #FFF2F1;
+  color: #A03333;
+  border: 1px solid #CE9B9B;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 12px 16px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
@@ -610,7 +611,7 @@ const AUTH_STYLES = `
   border-radius: 12px;
   padding: 12px 16px;
   background: #371847 !important;
-  color: #fff !important;
+  color: #FFF !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   line-height: 1.5;
@@ -625,13 +626,13 @@ const AUTH_STYLES = `
 
 .auth-submit:disabled {
   cursor: wait;
-  opacity: 0.75;
+  opacity: .75;
 }
 
 .auth-switch {
-  margin-top: 16px;
+  margin-top: 28px;
   font-size: 14px;
-  color: #68576f;
+  color: #68576F;
   text-align: center;
 }
 
@@ -640,7 +641,7 @@ const AUTH_STYLES = `
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  margin-top: 0;
+  margin-top: 4px;
   font-weight: 500;
   color: #371847;
   text-decoration: underline;
@@ -656,11 +657,11 @@ const AUTH_STYLES = `
   min-height: 44px;
   font-size: 14px;
   text-align: center;
-  color: #68576f !important;
+  color: #68576F !important;
 }
 
 .auth-page :is(a, button):focus-visible {
-  outline: 3px solid #7843cf;
+  outline: 3px solid #7843CF;
   outline-offset: 4px;
 }
 
@@ -692,13 +693,13 @@ const AUTH_STYLES = `
   }
 
   .auth-form-side {
-    padding: 16px 24px;
+    padding: 24px;
     min-height: 100vh;
     min-height: 100svh;
   }
 
   .auth-form-stage {
-    padding-block: 12px;
+    padding-block: 24px;
   }
 
   .auth-form-header {
@@ -712,99 +713,15 @@ const AUTH_STYLES = `
 
 @media (max-width: 399px) {
   .auth-form-side {
-    padding: 16px 20px;
-  }
-
-  .auth-form-header h1 {
-    font-size: 28px;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 800px) {
-  .auth-form-side {
-    padding: 12px 32px;
-  }
-
-  .auth-form-stage {
-    padding-block: 8px;
-  }
-
-  .auth-form-logo {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 12px;
-  }
-
-  .auth-form-header {
-    margin-bottom: 16px;
+    padding: 20px;
   }
 
   .auth-form-header h1 {
     font-size: 28px;
   }
 
-  .auth-form-header p {
-    line-height: 1.5;
-  }
-
-  .auth-form {
-    gap: 12px;
-  }
-
-  .auth-field input {
-    height: 44px;
-    padding: 9px 14px;
-  }
-
-  .auth-password input {
-    padding-right: 52px;
-  }
-
-  .auth-password-toggle {
-    top: 0;
-  }
-
-  .auth-submit {
-    min-height: 44px;
-    padding: 10px 14px;
-    margin-top: 0;
-  }
-
-  .auth-switch {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0 8px;
-    margin-top: 12px;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 700px) {
-  .auth-form-side {
-    padding-block: 8px;
-  }
-
-  .auth-form-stage {
-    padding-block: 4px;
-  }
-
-  .auth-form-logo {
-    width: 36px;
-    height: 36px;
-    margin-bottom: 8px;
-  }
-
   .auth-form-header {
-    margin-bottom: 12px;
-  }
-
-  .auth-form {
-    gap: 8px;
-  }
-
-  .auth-switch {
-    margin-top: 8px;
+    margin-bottom: 28px;
   }
 }
 
