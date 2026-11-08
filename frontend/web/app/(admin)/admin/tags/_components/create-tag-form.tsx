@@ -13,18 +13,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { TAG_CATEGORY_OPTIONS } from "@/lib/tags/categories";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080";
-
-const DEFAULT_CATEGORIES = [
-  "activity",
-  "ambiance",
-  "audience",
-  "climate",
-  "constraint",
-  "rhythm",
-];
 
 export function CreateTagForm() {
   const router = useRouter();
@@ -123,9 +115,9 @@ export function CreateTagForm() {
                 onChange={(event) => setCategory(event.target.value)}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                {DEFAULT_CATEGORIES.map((categoryOption) => (
-                  <option key={categoryOption} value={categoryOption}>
-                    {categoryOption}
+                {TAG_CATEGORY_OPTIONS.map((categoryOption) => (
+                  <option key={categoryOption.value} value={categoryOption.value}>
+                    {categoryOption.label}
                   </option>
                 ))}
               </select>

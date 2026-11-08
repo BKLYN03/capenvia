@@ -7,27 +7,10 @@ import {
 } from "@/components/ui/hover-card";
 import { Badge } from "@/components/ui/badge";
 import { PublicDestinationTag } from "@/lib/api/public";
-
-
-function formatCategory(category?: string | null) {
-  if (!category) {
-    return null;
-  }
-
-  return (
-    {
-      ambiance: "Ambiance",
-      activity: "Activité",
-      climate: "Climat",
-      rhythm: "Rythme",
-      audience: "Profil voyageur",
-      constraint: "Contrainte pratique",
-    }[category] ?? category
-  );
-}
+import { getTagCategoryLabel } from "@/lib/tags/categories";
 
 export function TagHoverBadge(tag: PublicDestinationTag) {
-  const categoryLabel = formatCategory(tag.category);
+  const categoryLabel = getTagCategoryLabel(tag.category);
 
   return (
     <HoverCard openDelay={120} closeDelay={80}>

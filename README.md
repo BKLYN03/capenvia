@@ -40,7 +40,7 @@ Le projet associe une API organisée en monolithe modulaire et une interface web
 ├── backend/                 # API, règles métier, migrations et tests Java
 ├── frontend/web/            # Interface Next.js et tests de régression Node
 ├── infra/compose/           # PostgreSQL du développement local
-├── scripts/capenvia-local.py
+├── scripts/capenvia-local.py # Lanceur local historique
 └── docs/                    # Guide local et documentation de conception
 ```
 
@@ -52,49 +52,40 @@ Le nom public est **CapEnvia**. Les packages Java `com.destimatch`, certains ide
 
 - Java 21 ; le wrapper Maven est fourni dans `backend/`.
 - Node.js et npm ; Node.js 24 est utilisé pour le parcours de tests Node du projet.
-- Python 3 pour le lanceur local.
-- Docker avec Docker Compose et le socket local `/var/run/docker.sock`, pour le parcours Linux/WSL documenté.
-- Une configuration locale privée déjà préparée pour ce dossier de travail.
+- Docker avec Docker Compose pour PostgreSQL et Mailpit.
 
-**Important pour un nouveau clone :** le lanceur charge `~/.config/capenvia-local/runtime.json`, mais ne crée ni ce fichier, ni le mot de passe PostgreSQL, ni les clés JWT. La préparation initiale de cet environnement n’est pas encore fournie comme outil autonome versionné dans le dépôt. Les commandes suivantes supposent cette préparation terminée ; cloner le dépôt ne suffit donc pas à les exécuter.
-
-Ne pas copier les secrets d’un autre environnement. Le fichier de configuration est lié au chemin du dépôt et doit rester privé. Voir le [guide de développement local](docs/capenvia-local.md).
-
-### Adresses de l’environnement séparé
+### Adresses locales
 
 | Composant | Adresse |
 | --- | --- |
-| Interface | `http://127.0.0.1:3001` |
-| API | `http://127.0.0.1:8081` |
-| PostgreSQL | `127.0.0.1:5433`, base `capenvia_local` |
+| Interface | `http://localhost:3000` |
+| API | `http://localhost:8080` |
+| PostgreSQL | `localhost:5432`, base `capenvia` |
+| Mailpit | `http://localhost:8025` |
 
-Utiliser `127.0.0.1` pour CapEnvia dans ce parcours. Si l’ancienne application reste sur `localhost`, cela distingue les hôtes de leurs cookies ; changer seulement de port ne suffirait pas.
+### Démarrer les services
 
-### Construire et lancer la version locale
-
-Depuis la racine du dépôt, après vérification des ports et du volume Docker dédiés, et avec l’API et l’interface arrêtées pendant leur reconstruction :
-
-```bash
-python3 scripts/capenvia-local.py db config --quiet
-python3 scripts/capenvia-local.py db up -d --wait
-python3 scripts/capenvia-local.py backend ./mvnw package
-python3 scripts/capenvia-local.py frontend npm ci
-python3 scripts/capenvia-local.py frontend npm run build
-```
-
-Dans un terminal :
+Depuis la racine du dépôt :
 
 ```bash
-python3 scripts/capenvia-local.py backend java -jar target/quarkus-app/quarkus-run.jar
+docker compose -f infra/compose/docker-compose.yml up -d postgres mailpit
 ```
 
-Dans un second terminal :
+Dans un terminal, démarrer l’API :
 
 ```bash
-python3 scripts/capenvia-local.py frontend npm run start -- --hostname 127.0.0.1 --port 3001
+cd backend
+./mvnw quarkus:dev
 ```
 
-Les variantes de développement et les contrôles détaillés sont décrits dans les README [backend](backend/README.md) et [frontend](frontend/web/README.md).
+Dans un second terminal, démarrer le site :
+
+```bash
+cd frontend/web
+npm run dev
+```
+
+Le backend écoute sur `8080`, le frontend sur `3000`. Le profil Quarkus `dev` envoie les e-mails de récupération à Mailpit, consultable sur `http://localhost:8025`. Voir les détails dans les README [backend](backend/README.md) et [frontend](frontend/web/README.md).
 
 ## État et vérifications
 
@@ -109,8 +100,7 @@ Dans la configuration locale actuelle, l’analyse IA des avis et les appels Ope
 ## Configuration et sécurité
 
 - Ne jamais versionner les fichiers `.env`, les clés PEM, `runtime.json`, les mots de passe ou les sauvegardes privées.
-- Ne jamais transmettre le dossier `~/.config/capenvia-local/`.
-- Ne pas afficher la configuration Compose interpolée sans `--quiet` : elle contient le mot de passe de la base.
+- Ne jamais versionner les mots de passe ou clés privées.
 - Ne pas supprimer ou réutiliser un volume de base de données pour contourner un problème de configuration.
 - Ne pas réutiliser les clés, les URL locales ou le profil de développement pour un déploiement.
 

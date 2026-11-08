@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { RecommendationPresentationImage } from "@/lib/api/public";
-import { safePhotoUrl, safePhotoCredit } from "@/lib/recommendation-photo";
+import { safePhotoUrl } from "@/lib/recommendation-photo";
 
 type Props = {
   image?: RecommendationPresentationImage | null;
@@ -22,11 +22,9 @@ export function RecommendationPhoto(props: Props) {
 function Photo({ image, destinationName, variant = "card", eager = false, src }:
   Props & { image: RecommendationPresentationImage; src: string }) {
   const [failed, setFailed] = useState(false);
-  const creditUrl = safePhotoCredit(image.creditUrl);
-  const credit = image.creditLabel?.trim() || (creditUrl ? "Source photo" : null);
   return (
     <figure style={{ margin: 0, minWidth: 0 }}>
-      <div style={{ position: "relative", height: variant === "card" ? 180 : variant === "compact" ? 128 : 140,
+      <div style={{ position: "relative", height: variant === "card" ? 200 : variant === "compact" ? 128 : 140,
         overflow: "hidden", borderRadius: variant === "map" ? 6 : 0,
         background: "#EEE4F9" }}>
         {failed ? (
@@ -42,16 +40,6 @@ function Photo({ image, destinationName, variant = "card", eager = false, src }:
             style={{ objectFit: "cover" }} onError={() => setFailed(true)} />
         )}
       </div>
-      {!failed && credit && (
-        <figcaption style={{ padding: "5px 10px", fontSize: 12, lineHeight: 1.5,
-          color: "#68576F", overflowWrap: "anywhere" }}>
-          {/* Crédit : {creditUrl ? (
-            <a href={creditUrl} target="_blank" rel="noopener noreferrer"
-              referrerPolicy="no-referrer" style={{ textDecoration: "underline" }}
-              aria-label={`${credit} — crédit photo, nouvel onglet`}>{credit}</a>
-          ) : credit} */}
-        </figcaption>
-      )}
     </figure>
   );
 }

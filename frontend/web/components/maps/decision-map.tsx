@@ -30,40 +30,75 @@ type Props = {
   zoom?: number;
   label: string;
   compact?: boolean;
+  fill?: boolean;
+  showMarkerNumbers?: boolean;
 };
 
-function createMarkerGraphic(label: string, numbered: boolean) {
+function createMarkerGraphic(
+  label: string,
+  numbered: boolean,
+  showMarkerNumbers: boolean,
+) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
 
-  svg.setAttribute("viewBox", "0 0 44 48");
+  svg.setAttribute("viewBox", "0 0 44 56");
   svg.setAttribute("class", styles.markerGraphic);
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
 
-  const shape = document.createElementNS(ns, "path");
+  const needle = document.createElementNS(ns, "path");
 
-  shape.setAttribute(
-    "d",
-    "M22 46C18.5 41.4 8 30.2 8 20a14 14 0 1 1 28 0c0 10.2-10.5 21.4-14 26Z",
-  );
+  needle.setAttribute("d", "M22 24.5V49");
+  needle.setAttribute("class", styles.markerNeedle);
+  svg.append(needle);
+
+  const tip = document.createElementNS(ns, "path");
+
+  tip.setAttribute("d", "m19.5 47.5 2.5 7.5 2.5-7.5Z");
+  tip.setAttribute("class", styles.markerTip);
+  svg.append(tip);
+
+  const shape = document.createElementNS(ns, "circle");
+
+  shape.setAttribute("cx", "22");
+  shape.setAttribute("cy", "13");
+  shape.setAttribute("r", "12");
   shape.setAttribute("class", styles.markerShape);
   svg.append(shape);
 
-  if (numbered) {
+  const core = document.createElementNS(ns, "circle");
+
+  core.setAttribute("cx", "22");
+  core.setAttribute("cy", "13");
+  core.setAttribute("r", "10.25");
+  core.setAttribute("class", styles.markerCore);
+  svg.append(core);
+
+  const highlight = document.createElementNS(ns, "ellipse");
+
+  highlight.setAttribute("cx", "18.5");
+  highlight.setAttribute("cy", "8.5");
+  highlight.setAttribute("rx", "3");
+  highlight.setAttribute("ry", "1.5");
+  highlight.setAttribute("transform", "rotate(-42 18.5 8.5)");
+  highlight.setAttribute("class", styles.markerHighlight);
+  svg.append(highlight);
+
+  if (numbered && showMarkerNumbers) {
     const text = document.createElementNS(ns, "text");
 
     text.setAttribute("x", "22");
-    text.setAttribute("y", "20");
+    text.setAttribute("y", "17");
     text.setAttribute("class", styles.markerLabel);
     text.textContent = label;
     svg.append(text);
-  } else {
+  } else if (!numbered) {
     const dot = document.createElementNS(ns, "circle");
 
     dot.setAttribute("cx", "22");
-    dot.setAttribute("cy", "20");
-    dot.setAttribute("r", "3.5");
+    dot.setAttribute("cy", "13");
+    dot.setAttribute("r", "2.5");
     dot.setAttribute("class", styles.markerDot);
     svg.append(dot);
   }
@@ -83,6 +118,7 @@ export function DecisionMap(props: Readonly<Props>) {
       <Fallback
         title="Coordonnées indisponibles"
         description="Les informations de la destination restent accessibles sans carte."
+          fill={props.fill}
       />
     );
   if (!config)
@@ -90,6 +126,7 @@ export function DecisionMap(props: Readonly<Props>) {
       <Fallback
         title="Carte non configurée"
         description="Le fond cartographique n’est pas encore disponible. Vous pouvez continuer à consulter les destinations et leurs fiches."
+          fill={props.fill}
       />
     );
   return (
@@ -106,12 +143,17 @@ export function DecisionMap(props: Readonly<Props>) {
 function Fallback({
   title,
   description,
+  fill = false,
 }: {
   title: string;
   description: string;
+  fill?: boolean;
 }) {
   return (
-    <div className={styles.fallback} role="status">
+    <div
+      className={`${styles.fallback} ${fill ? styles.fill : ""}`}
+      role="status"
+    >
       <strong>{title}</strong>
       <p>{description}</p>
     </div>
@@ -127,6 +169,8 @@ function MapSession({
   zoom = 11,
   label,
   compact = false,
+  fill = false,
+  showMarkerNumbers = true,
   config,
   onRetry,
 }: Readonly<
@@ -253,7 +297,13 @@ function MapSession({
           const button = document.createElement(onSelect ? "button" : "span");
           if (button instanceof HTMLButtonElement) button.type = "button";
           button.className = `${styles.marker} ${point.id === selectedRef.current ? styles.selected : ""}`;
-          button.append(createMarkerGraphic(point.markerLabel, Boolean(onSelect)));
+          button.append(
+            createMarkerGraphic(
+              point.markerLabel,
+              Boolean(onSelect),
+              showMarkerNumbers,
+            ),
+          );
           button.title = point.label;
           button.setAttribute("aria-label", point.label);
           button.dataset.pointId = point.id;
@@ -295,7 +345,7 @@ function MapSession({
       markers.current.forEach((marker) => marker.remove());
       markers.current = [];
     };
-  }, [points, onSelect, userPosition, status]);
+  }, [points, onSelect, userPosition, status, showMarkerNumbers]);
 
   useEffect(() => {
     selectedRef.current = selectedId;
@@ -376,7 +426,9 @@ function MapSession({
   }
 
   return (
-    <div className={`${styles.wrapper} ${compact ? styles.compact : ""}`}>
+    <div
+      className={`${styles.wrapper} ${compact ? styles.compact : ""} ${fill ? styles.fill : ""}`}
+    >
       <div className={styles.frame}>
         <div
           ref={host}

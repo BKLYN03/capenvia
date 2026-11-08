@@ -3,3 +3,6 @@ target
 .gitignore
 .idea
 README.md
+.env
+.env.*
+*.pem

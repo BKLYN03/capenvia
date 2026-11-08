@@ -137,13 +137,18 @@ public class RecommendationService {
         List<UserDestinationFeedback> userFeedbacks = findUserFeedbacks(currentUserId);
         List<WishlistItem> wishlistItems = findWishlistItems(currentUserId);
 
+        List<TripIntentTag> tripIntentTags = tripIntentService.listTags(tripIntent.id);
+        if (tripIntentTags.stream().anyMatch(tag ->
+                !com.destimatch.tags.service.PublicTagAvailability.isSelectable(tag.tag.slug))) {
+            throw new jakarta.ws.rs.BadRequestException("The selected tag is not available yet: montagne");
+        }
+
         RecommendationSession session = new RecommendationSession();
         session.userId = currentUserId;
         session.tripIntent = tripIntent;
         session.scoringVersion = scoringVersion;
         sessionRepository.persist(session);
 
-        List<TripIntentTag> tripIntentTags = tripIntentService.listTags(tripIntent.id);
         Set<String> intentTagSlugs = tripIntentTags.stream()
                 .map(tripIntentTag -> tripIntentTag.tag.slug)
                 .collect(Collectors.toSet());
@@ -318,11 +323,11 @@ public class RecommendationService {
 
     private ScoringVersion findDefaultScoringVersion() {
         ScoringVersion version = scoringVersionRepository.findById(
-                ScoringVersion.DEPARTURE_CITY_ORIGIN_VERSION_ID
+                ScoringVersion.BUDGET_GASTRONOMY_SEPARATION_VERSION_ID
         );
         if (version == null) {
             throw new NotFoundException(
-                    "Departure-city scoring version missing: apply Flyway migration V36"
+                    "Budget-gastronomy separation scoring version missing: apply Flyway migration V42"
             );
         }
         return version;
@@ -712,8 +717,7 @@ public class RecommendationService {
             }
         }
 
-        if (climateTagPreferenceService.hasExplicitClimatePreference(intentTagSlugs)
-                && !climateTagPreferenceService.hasMatchingClimatePreference(
+        if (climateTagPreferenceService.hasClimatePreferenceMismatch(
                 intentTagSlugs,
                 destinationTagSlugs,
                 contextScoreResult != null ? contextScoreResult.climateAvgTempC() : null,

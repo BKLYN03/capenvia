@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { CreateTagForm } from "./_components/create-tag-form";
+import { getTagCategoryLabel } from "@/lib/tags/categories";
 
 export default async function AdminTagsPage() {
   const tags = await getAdminTags();
@@ -37,7 +38,7 @@ export default async function AdminTagsPage() {
             <CardHeader>
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <CardTitle className="capitalize">{category}</CardTitle>
+                  <CardTitle>{getTagCategoryLabel(category)}</CardTitle>
                   <CardDescription>
                     {categoryTags.length} tags dans cette catégorie
                   </CardDescription>
@@ -60,7 +61,9 @@ export default async function AdminTagsPage() {
                           /{tag.slug}
                         </p>
                       </div>
-                      <Badge variant="secondary">{tag.category}</Badge>
+                      <Badge variant="secondary">
+                        {getTagCategoryLabel(tag.category)}
+                      </Badge>
                     </div>
 
                     {tag.description && (

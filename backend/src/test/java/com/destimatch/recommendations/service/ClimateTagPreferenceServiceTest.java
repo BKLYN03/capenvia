@@ -119,33 +119,36 @@ class ClimateTagPreferenceServiceTest {
     }
 
     @Test
-    void shouldAcceptSunnyMonthlyClimateWhenSunIsRequested() {
-        int adjustment = service.calculateAdjustment(
-                Set.of("soleil", "gastronomie"),
-                Set.of("gastronomie"),
-                BigDecimal.valueOf(24),
-                BigDecimal.valueOf(35)
-        );
-
-        assertTrue(
-                adjustment > 0,
-                "Sunny monthly climate should satisfy a sun preference."
-        );
+    void sunCannotBeInferredFromTemperatureOrRainfall() {
+        for (int temp : new int[]{-5, 3, 24, 35}) {
+            for (int rain : new int[]{0, 35, 180}) {
+                assertEquals(0, service.calculateAdjustment(Set.of("soleil"), Set.of(),
+                        BigDecimal.valueOf(temp), BigDecimal.valueOf(rain)));
+                assertEquals(0, service.calculateAdjustment(Set.of("soleil"), Set.of("soleil"),
+                        BigDecimal.valueOf(temp), BigDecimal.valueOf(rain)));
+                assertFalse(service.hasClimatePreferenceMismatch(Set.of("soleil"), Set.of(),
+                        BigDecimal.valueOf(temp), BigDecimal.valueOf(rain)));
+            }
+        }
+        assertEquals(0, service.calculateAdjustment(Set.of("soleil"), Set.of(), null, null));
+        assertFalse(service.hasClimatePreferenceMismatch(Set.of("soleil"), Set.of(), null, null));
     }
 
     @Test
-    void shouldPenalizeRainyClimateWhenSunIsRequested() {
-        int adjustment = service.calculateAdjustment(
-                Set.of("soleil", "gastronomie"),
-                Set.of("gastronomie"),
-                BigDecimal.valueOf(24),
-                BigDecimal.valueOf(180)
-        );
+    void coldAndSunAreCompatibleAndSunIsNotEvidenceOfWarmth() {
+        assertEquals(6, service.calculateAdjustment(Set.of("froid", "soleil"), Set.of("soleil"),
+                BigDecimal.valueOf(3), BigDecimal.valueOf(30)));
+        assertEquals(-10, service.calculateAdjustment(Set.of("froid"), Set.of("soleil"), null, null));
+        assertFalse(service.hasClimatePreferenceMismatch(Set.of("froid", "soleil"), Set.of("soleil"),
+                BigDecimal.valueOf(3), BigDecimal.valueOf(30)));
+        assertTrue(service.hasClimatePreferenceMismatch(Set.of("froid"), Set.of("mediterraneen"),
+                BigDecimal.valueOf(25), BigDecimal.valueOf(30)));
+    }
 
-        assertTrue(
-                adjustment < 0,
-                "Very rainy monthly climate should not satisfy a sun preference."
-        );
+    @Test
+    void sunTagAloneDoesNotProveHotDryOrMediterraneanClimate() {
+        assertEquals(-3, service.calculateAdjustment(Set.of("chaud-sec"), Set.of("soleil"), null, null));
+        assertEquals(-3, service.calculateAdjustment(Set.of("mediterraneen"), Set.of("soleil"), null, null));
     }
 
     @Test

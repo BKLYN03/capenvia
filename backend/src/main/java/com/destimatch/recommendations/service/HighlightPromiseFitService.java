@@ -21,9 +21,7 @@ public class HighlightPromiseFitService {
     );
 
     private static final Set<String> GASTRONOMY_TAGS = Set.of(
-            "gastronomie",
-            "petit-budget",
-            "budget-moyen"
+            "gastronomie"
     );
 
     private static final Set<String> NATURE_TAGS = Set.of(
@@ -36,8 +34,7 @@ public class HighlightPromiseFitService {
 
     private static final Set<String> BEACH_TAGS = Set.of(
             "plage",
-            "tropical",
-            "soleil"
+            "tropical"
     );
 
     private static final Set<String> ROMANTIC_TAGS = Set.of(

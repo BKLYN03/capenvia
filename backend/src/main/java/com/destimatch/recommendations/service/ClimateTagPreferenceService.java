@@ -22,18 +22,10 @@ public class ClimateTagPreferenceService {
             "chaud-humide",
             "chaud-sec",
             "mediterraneen",
-            "soleil",
             "tropical"
     );
 
     private static final Set<String> COLD_TAGS = Set.of("froid");
-
-    private static final Set<String> SUNNY_TAGS = Set.of(
-            "soleil",
-            "chaud-sec",
-            "mediterraneen",
-            "tropical"
-    );
 
     private static final Set<String> TROPICAL_TAGS = Set.of(
             "tropical",
@@ -87,13 +79,8 @@ public class ClimateTagPreferenceService {
             );
         }
 
-        if (intentTagSlugs.contains("soleil")) {
-            adjustment += calculateSunPreferenceAdjustment(
-                    safeDestinationTagSlugs,
-                    monthlyAverageTemperature,
-                    monthlyPrecipitationMm
-            );
-        }
+        // Sunshine is not inferable from temperature or rainfall. The explicit
+        // destination tag remains accounted for by the existing tag affinity.
 
         if (intentTagSlugs.contains("tropical")) {
             adjustment += calculateTropicalPreferenceAdjustment(
@@ -172,6 +159,18 @@ public class ClimateTagPreferenceService {
         ) > 0;
     }
 
+    // Zero means no positive or negative climate evidence, not a mismatch.
+    public boolean hasClimatePreferenceMismatch(
+            Set<String> intentTagSlugs,
+            Set<String> destinationTagSlugs,
+            BigDecimal monthlyAverageTemperature,
+            BigDecimal monthlyPrecipitationMm
+    ) {
+        return hasExplicitClimatePreference(intentTagSlugs)
+                && calculateAdjustment(intentTagSlugs, destinationTagSlugs,
+                        monthlyAverageTemperature, monthlyPrecipitationMm) < 0;
+    }
+
     private int calculateColdPreferenceAdjustment(
             Set<String> destinationTagSlugs,
             BigDecimal monthlyAverageTemperature
@@ -190,29 +189,6 @@ public class ClimateTagPreferenceService {
         }
 
         return -10;
-    }
-
-    private int calculateSunPreferenceAdjustment(
-            Set<String> destinationTagSlugs,
-            BigDecimal monthlyAverageTemperature,
-            BigDecimal monthlyPrecipitationMm
-    ) {
-        if (isSunnyMonthlyClimate(monthlyAverageTemperature, monthlyPrecipitationMm)) {
-            return 6;
-        }
-
-        if (containsAny(destinationTagSlugs, SUNNY_TAGS)
-                && !isVeryRainy(monthlyPrecipitationMm)
-                && !isColdTemperature(monthlyAverageTemperature)) {
-            return 4;
-        }
-
-        if (isColdTemperature(monthlyAverageTemperature)
-                || isVeryRainy(monthlyPrecipitationMm)) {
-            return -8;
-        }
-
-        return -3;
     }
 
     private int calculateTropicalPreferenceAdjustment(
@@ -268,7 +244,7 @@ public class ClimateTagPreferenceService {
             return 6;
         }
 
-        if (containsAny(destinationTagSlugs, Set.of("mediterraneen", "soleil"))
+        if (containsAny(destinationTagSlugs, Set.of("mediterraneen"))
                 && !isColdTemperature(monthlyAverageTemperature)
                 && !isVeryRainy(monthlyPrecipitationMm)) {
             return 4;
@@ -291,7 +267,7 @@ public class ClimateTagPreferenceService {
             return 6;
         }
 
-        if (containsAny(destinationTagSlugs, Set.of("chaud-sec", "soleil"))
+        if (containsAny(destinationTagSlugs, Set.of("chaud-sec"))
                 && !isVeryRainy(monthlyPrecipitationMm)
                 && !isCoolTemperature(monthlyAverageTemperature)) {
             return 4;
@@ -335,19 +311,6 @@ public class ClimateTagPreferenceService {
         double temp = monthlyAverageTemperature.doubleValue();
 
         return temp >= -10 && temp <= 8;
-    }
-
-    private boolean isSunnyMonthlyClimate(
-            BigDecimal monthlyAverageTemperature,
-            BigDecimal monthlyPrecipitationMm
-    ) {
-        if (monthlyAverageTemperature == null) {
-            return false;
-        }
-
-        double temp = monthlyAverageTemperature.doubleValue();
-
-        return temp >= 18 && temp <= 32 && !isVeryRainy(monthlyPrecipitationMm);
     }
 
     private boolean isTropicalMonthlyClimate(BigDecimal monthlyAverageTemperature) {

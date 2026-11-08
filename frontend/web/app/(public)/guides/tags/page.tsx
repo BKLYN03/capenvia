@@ -15,39 +15,11 @@ import { getPublicTags, type PublicDestinationTag } from "@/lib/api/public";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GuideCta } from "@/components/public/guide-cta";
-
-const TAG_CATEGORY_LABELS: Record<string, string> = {
-  activity: "Activités",
-  ambiance: "Ambiances",
-  climate: "Climat",
-  rhythm: "Rythme",
-  audience: "Profil voyageur",
-  constraint: "Contraintes",
-};
-
-const TAG_CATEGORY_DESCRIPTIONS: Record<string, string> = {
-  activity:
-    "Ce que vous aimeriez faire sur place : visiter, manger, sortir, marcher, profiter de la plage ou découvrir une ville.",
-  ambiance:
-    "L’atmosphère que vous recherchez : calme, vivante, dépaysante, romantique, urbaine ou plus contemplative.",
-  climate:
-    "Les préférences liées à la météo ou au type d’environnement que vous avez en tête.",
-  rhythm:
-    "La façon dont vous imaginez le voyage : séjour court, rythme intense, repos, aventure ou découverte plus lente.",
-  audience:
-    "Des tags qui indiquent qu’une destination peut mieux correspondre à certains types de voyageurs.",
-  constraint:
-    "Des critères pratiques qui peuvent aider CapEnvia à éviter des destinations moins adaptées.",
-};
-
-const CATEGORY_ORDER = [
-  "activity",
-  "ambiance",
-  "rhythm",
-  "audience",
-  "climate",
-  "constraint",
-];
+import {
+  getTagCategoryLabel,
+  sortTagCategoryKeys,
+  TAG_CATEGORY_DESCRIPTIONS,
+} from "@/lib/tags/categories";
 
 const EXAMPLE_COMBINATIONS = [
   {
@@ -83,27 +55,6 @@ function groupTagsByCategory(tags: PublicDestinationTag[]) {
   }, {});
 }
 
-function sortCategoryKeys(keys: string[]) {
-  return [...keys].sort((first, second) => {
-    const firstIndex = CATEGORY_ORDER.indexOf(first);
-    const secondIndex = CATEGORY_ORDER.indexOf(second);
-
-    if (firstIndex === -1 && secondIndex === -1) {
-      return first.localeCompare(second);
-    }
-
-    if (firstIndex === -1) {
-      return 1;
-    }
-
-    if (secondIndex === -1) {
-      return -1;
-    }
-
-    return firstIndex - secondIndex;
-  });
-}
-
 export const metadata = {
   title: "[Guide] Les tags",
   description:
@@ -113,7 +64,7 @@ export const metadata = {
 export default async function TagsGuidePage() {
   const tags = await getPublicTags();
   const groupedTags = groupTagsByCategory(tags);
-  const categoryKeys = sortCategoryKeys(Object.keys(groupedTags));
+  const categoryKeys = sortTagCategoryKeys(Object.keys(groupedTags));
 
   return (
     <GuideLayout>
@@ -142,9 +93,9 @@ export default async function TagsGuidePage() {
             </h1>
 
             <p className="mt-5 text-base leading-7 text-muted-foreground">
-              Les tags sont les envies que vous choisissez dans CapEnvia :
-              culture, gastronomie, nature, city break, plage, aventure, et
-              d’autres encore.
+              Les tags décrivent vos envies et les critères pratiques qui
+              comptent pour vous : culture, gastronomie, nature, mobilité,
+              accessibilité, santé ou formalités.
             </p>
 
             <p className="mt-3 text-base leading-7 text-muted-foreground">
@@ -298,7 +249,7 @@ export default async function TagsGuidePage() {
                   </p>
 
                   <h3 className="font-display text-3xl font-semibold">
-                    {TAG_CATEGORY_LABELS[category] ?? category}
+                    {getTagCategoryLabel(category)}
                   </h3>
 
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">

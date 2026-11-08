@@ -2,11 +2,17 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import { ImageIcon } from "lucide-react";
+import Autoplay from "embla-carousel-autoplay";
 import type { PublicDestinationImage } from "@/lib/api/public";
-import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 type DestinationImageCarouselProps = {
   destinationName: string;
@@ -19,21 +25,11 @@ type DestinationImageCarouselProps = {
 
 type DestinationImageFallbackProps = {
   destinationName: string;
-  compact?: boolean;
 };
 
 function DestinationImageFallback({
   destinationName,
-  compact = false,
 }: DestinationImageFallbackProps) {
-  if (compact) {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-100 via-emerald-100 to-cyan-100 text-black/45">
-        <ImageIcon className="h-5 w-5" />
-      </div>
-    );
-  }
-
   return (
     <div className="flex h-full flex-col justify-end bg-gradient-to-br from-amber-200 via-emerald-200 to-cyan-300 p-8">
       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black text-white">
@@ -65,16 +61,24 @@ export function DestinationImageCarousel({
     () => [...images].sort((first, second) => first.position - second.position),
     [images]
   );
+  const autoplayPlugin = useMemo(
+    () =>
+      Autoplay({
+        delay: 3500,
+        stopOnInteraction: false,
+        stopOnMouseEnter: false,
+        stopOnFocusIn: false,
+      }),
+    []
+  );
+  const carouselPlugins = useMemo(
+    () => (sortedImages.length > 1 ? [autoplayPlugin] : []),
+    [autoplayPlugin, sortedImages.length]
+  );
 
-  const [activeIndex, setActiveIndex] = useState(0);
   const [failedImageIds, setFailedImageIds] = useState<Set<string>>(
     () => new Set()
   );
-
-  const activeImage = sortedImages[activeIndex] ?? null;
-  const activeImageFailed = activeImage
-    ? failedImageIds.has(activeImage.id)
-    : false;
 
   function markImageAsFailed(imageId: string) {
     setFailedImageIds((current) => {
@@ -84,131 +88,75 @@ export function DestinationImageCarousel({
     });
   }
 
-  function goToPrevious() {
-    setActiveIndex((current) =>
-      current === 0 ? sortedImages.length - 1 : current - 1
-    );
-  }
-
-  function goToNext() {
-    setActiveIndex((current) =>
-      current === sortedImages.length - 1 ? 0 : current + 1
-    );
-  }
-
-  if (!activeImage) {
-    return (
-      <div className="overflow-hidden rounded-[2rem] border border-white/70 bg-white/75 shadow-sm backdrop-blur-md">
-        <div className="min-h-[360px]">
-          <DestinationImageFallback destinationName={destinationName} />
-        </div>
-
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 p-5">
-            {tags.map((tag) => (
-              <Badge
-                key={tag.id}
-                variant="secondary"
-                className="bg-white/70"
-              >
-                {tag.name}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  }
-
   return (
     <div className="overflow-hidden rounded-[1rem] bg-white/75 shadow-sm backdrop-blur-md">
-      <div className="relative h-[420px] w-full overflow-hidden bg-muted">
-        {activeImageFailed ? (
-          <DestinationImageFallback destinationName={destinationName} />
-        ) : (
-          <Image
-            src={activeImage.imageUrl}
-            alt={activeImage.altText ?? `Vue de ${destinationName}`}
-            fill
-            sizes="(min-width: 1024px) 820px, 100vw"
-            priority={activeIndex === 0}
-            className="object-cover"
-            onError={() => markImageAsFailed(activeImage.id)}
-          />
-        )}
-
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/65 via-black/20 to-transparent p-5 text-white">
-          <div>
-            <p className="text-xs text-white/70">
-              Image {activeIndex + 1} / {sortedImages.length}
-            </p>
-          </div>
-
-          {sortedImages.length > 1 && (
-            <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                size="icon"
-                variant="secondary"
-                className="h-9 w-9 rounded-full"
-                onClick={goToPrevious}
-                aria-label="Image précédente"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-
-              <Button
-                type="button"
-                size="icon"
-                variant="secondary"
-                className="h-9 w-9 rounded-full"
-                onClick={goToNext}
-                aria-label="Image suivante"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {sortedImages.length > 1 && (
-        <div className="grid grid-cols-5 gap-2 p-3">
-          {sortedImages.map((image, index) => {
-            const isActive = index === activeIndex;
-            const hasFailed = failedImageIds.has(image.id);
-
-            return (
-              <button
+      <Carousel
+        key={destinationName}
+        opts={{ loop: sortedImages.length > 1 }}
+        plugins={carouselPlugins}
+      >
+        <CarouselContent className="ml-0">
+          {sortedImages.length === 0 ? (
+            <CarouselItem
+              className="relative h-full min-h-[420px] pl-0"
+            >
+              <DestinationImageFallback destinationName={destinationName} />
+            </CarouselItem>
+          ) : (
+            sortedImages.map((image, index) => (
+              <CarouselItem
                 key={image.id}
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                className={cn(
-                  "relative h-20 overflow-hidden rounded-xl border transition",
-                  isActive
-                    ? "border-black ring-2 ring-black/10"
-                    : "border-transparent opacity-70 hover:opacity-100"
-                )}
-                aria-label={`Voir l’image ${index + 1}`}
+                className="relative h-full min-h-[420px] pl-0"
               >
-                {hasFailed ? (
-                  <DestinationImageFallback
-                    destinationName={destinationName}
-                    compact
-                  />
-                ) : (
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.altText ?? `Miniature ${index + 1}`}
-                    fill
-                    sizes="160px"
-                    className="object-cover"
-                    onError={() => markImageAsFailed(image.id)}
-                  />
-                )}
-              </button>
-            );
-          })}
+                <div className="relative h-full w-full overflow-hidden bg-muted">
+                  {failedImageIds.has(image.id) ? (
+                    <DestinationImageFallback destinationName={destinationName} />
+                  ) : (
+                    <Image
+                      src={image.imageUrl}
+                      alt={image.altText ?? `Vue de ${destinationName}`}
+                      fill
+                      sizes="(min-width: 1024px) 820px, 100vw"
+                      priority={index === 0}
+                      className="object-cover"
+                      onError={() => markImageAsFailed(image.id)}
+                    />
+                  )}
+
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent p-5 text-white">
+                    <p className="text-xs text-white/70">
+                      Image {index + 1} / {sortedImages.length}
+                    </p>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))
+          )}
+        </CarouselContent>
+
+        <CarouselPrevious
+          variant="secondary"
+          className="left-4 border-0 bg-white/90 shadow-md hover:bg-white"
+          aria-label="Image précédente"
+        />
+        <CarouselNext
+          variant="secondary"
+          className="right-4 border-0 bg-white/90 shadow-md hover:bg-white"
+          aria-label="Image suivante"
+        />
+      </Carousel>
+
+      {tags.length > 0 && (
+        <div className="flex flex-wrap gap-2 p-5">
+          {tags.map((tag) => (
+            <Badge
+              key={tag.id}
+              variant="secondary"
+              className="bg-white/70"
+            >
+              {tag.name}
+            </Badge>
+          ))}
         </div>
       )}
     </div>

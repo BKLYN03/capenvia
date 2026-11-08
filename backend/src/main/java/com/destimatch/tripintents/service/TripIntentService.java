@@ -2,6 +2,7 @@ package com.destimatch.tripintents.service;
 
 import com.destimatch.tags.domain.Tag;
 import com.destimatch.tags.persistence.TagRepository;
+import com.destimatch.tags.service.PublicTagAvailability;
 import com.destimatch.tripintents.api.dto.request.CreateTripIntentRequest;
 import com.destimatch.tripintents.domain.TripIntent;
 import com.destimatch.tripintents.domain.TripIntentTag;
@@ -13,6 +14,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.BadRequestException;
 
 import java.util.List;
 import java.util.UUID;
@@ -88,6 +90,10 @@ public class TripIntentService {
 
                 if (tag == null) {
                     throw new NotFoundException("Tag not found: " + tagId);
+                }
+
+                if (!PublicTagAvailability.isSelectable(tag.slug)) {
+                    throw new BadRequestException("The selected tag is not available yet: " + tag.slug);
                 }
 
                 TripIntentTag tripIntentTag = new TripIntentTag();

@@ -165,6 +165,10 @@ class DepartureCityOriginScoringTest {
         assertFalse(version(new UUID(0, 1)).usesDepartureCityOrigin());
         assertTrue(version(ScoringVersion.DEPARTURE_CITY_ORIGIN_VERSION_ID)
                 .usesDepartureCityOrigin());
+        assertTrue(version(ScoringVersion.SUNSHINE_INDEPENDENCE_VERSION_ID)
+                .usesDepartureCityOrigin());
+        assertTrue(version(ScoringVersion.BUDGET_GASTRONOMY_SEPARATION_VERSION_ID)
+                .usesDepartureCityOrigin());
     }
 
     @Test
@@ -186,16 +190,21 @@ class DepartureCityOriginScoringTest {
         var current = (RecommendationResponse.AccessibilitySummary) method.invoke(service, result);
         assertEquals("Destination lointaine : transport à anticiper dans le budget total",
                 current.description());
+        result.session.scoringVersion = version(ScoringVersion.SUNSHINE_INDEPENDENCE_VERSION_ID);
+        var next = (RecommendationResponse.AccessibilitySummary) method.invoke(service, result);
+        assertEquals(current, next);
+        result.session.scoringVersion = version(ScoringVersion.BUDGET_GASTRONOMY_SEPARATION_VERSION_ID);
+        assertEquals(current, method.invoke(service, result));
         assertEquals(BigDecimal.valueOf(81), result.finalRankScore);
     }
 
     @Test
     void shouldChooseExplicitVersionInsteadOfFirstRepositoryRow() throws Exception {
-        ScoringVersion expected = version(ScoringVersion.DEPARTURE_CITY_ORIGIN_VERSION_ID);
+        ScoringVersion expected = version(ScoringVersion.BUDGET_GASTRONOMY_SEPARATION_VERSION_ID);
         ScoringVersionRepository repository = new ScoringVersionRepository() {
             @Override
             public ScoringVersion findById(UUID id) {
-                assertEquals(ScoringVersion.DEPARTURE_CITY_ORIGIN_VERSION_ID, id);
+                assertEquals(ScoringVersion.BUDGET_GASTRONOMY_SEPARATION_VERSION_ID, id);
                 return expected;
             }
             @Override

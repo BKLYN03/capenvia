@@ -35,12 +35,14 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 24px;
 }
 .mapColumn {
   position: sticky;
   top: 112px;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 .legend {

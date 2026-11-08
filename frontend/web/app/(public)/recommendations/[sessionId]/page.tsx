@@ -1087,7 +1087,7 @@ const RESULTS_STYLES = `
   overflow:hidden;
 }
 .ce-result-first{border-color:#784E90;box-shadow:0 0 0 1px #784E9020}
-.ce-card-main{display:grid;gap:16px;padding:20px}
+.ce-card-main{display:grid;gap:12px;padding:16px}
 .ce-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .ce-rank{
   display:inline-flex;
@@ -1113,7 +1113,7 @@ const RESULTS_STYLES = `
 }
 .ce-result-card header p{font-size:14px;margin-top:4px}
 .ce-tagline{font-size:16px;line-height:1.5}
-.ce-budget{background:#F8F4FA;border-radius:8px;padding:12px;display:grid;gap:4px}
+.ce-budget{background:#F8F4FA;border-radius:8px;padding:10px;display:grid;gap:4px}
 .ce-budget>p:last-child{font-size:14px;font-weight:500;line-height:1.5}
 .ce-label{font-size:16px;font-weight:600;margin-bottom:8px!important}
 .ce-warning{
@@ -1307,7 +1307,7 @@ const RESULTS_STYLES = `
 @media(max-width:599px){
   .ce-results-inner{padding:16px 20px 48px}
   .ce-intro{padding-top:16px}
-  .ce-card-main{padding:20px;gap:16px}
+  .ce-card-main{padding:16px;gap:12px}
   .ce-card-bottom{padding-left:20px;padding-right:20px}
   .ce-section-heading h2{font-size:24px}
   .ce-alternatives,.ce-personalized{padding:8px 16px}

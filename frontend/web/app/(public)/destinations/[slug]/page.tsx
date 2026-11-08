@@ -1125,14 +1125,19 @@ const DESTINATION_STYLES = `
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .dd-gallery {
+  display: flex;
   min-width: 0;
 }
 
 .dd-gallery > div {
+  display: flex;
+  flex: 1;
+  min-height: 420px;
+  width: 100%;
   overflow: hidden;
   border: 1px solid #CDBFD4;
   border-radius: 12px;
@@ -1140,13 +1145,26 @@ const DESTINATION_STYLES = `
 }
 
 .dd-gallery > div > div:first-child {
-  height: auto;
-  min-height: 420px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: inherit;
+}
+
+.dd-gallery > div > div:first-child > div:first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.dd-gallery [data-slot="carousel-content"],
+.dd-gallery [data-slot="carousel-item"] {
+  height: 100%;
 }
 
 .dd-gallery > div > div:first-child > [class*="from-amber-"] {
   height: auto;
-  min-height: inherit;
+  min-height: 100%;
 }
 
 .dd-gallery button {

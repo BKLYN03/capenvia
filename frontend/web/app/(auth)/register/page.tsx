@@ -711,6 +711,28 @@ const AUTH_STYLES = `
   }
 }
 
+.auth-register .auth-form {
+  gap: 16px;
+}
+
+.auth-register .auth-form-header {
+  margin-bottom: 24px;
+}
+
+.auth-register .auth-form-header h1 {
+  font-size: 28px;
+}
+
+.auth-register .auth-field input {
+  height: 48px;
+}
+
+.auth-register .auth-password-toggle {
+  width: 38px;
+  height: 38px;
+  top: 5px;
+}
+
 @media (max-width: 399px) {
   .auth-form-side {
     padding: 20px;

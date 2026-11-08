@@ -14,6 +14,20 @@ class WeatherActivityFitServiceTest {
     private final WeatherActivityFitService service = new WeatherActivityFitService();
 
     @Test
+    void sunAloneDoesNotTriggerBeachWeatherAdvice() {
+        for (int temp : new int[]{3, 27, 35}) {
+            WeatherActivityFitResult result = service.calculate(Set.of("soleil"),
+                    BigDecimal.valueOf(temp), BigDecimal.valueOf(30));
+            assertEquals(0, result.score());
+            assertTrue(result.reasons().isEmpty());
+            assertTrue(result.tradeoffs().isEmpty());
+        }
+        WeatherActivityFitResult beach = service.calculate(Set.of("soleil", "plage"),
+                BigDecimal.valueOf(3), BigDecimal.valueOf(30));
+        assertTrue(beach.tradeoffs().contains("Température moins idéale pour une envie plage"));
+    }
+
+    @Test
     void shouldRewardBeachIntentWithWarmAndNotTooRainyWeather() {
         WeatherActivityFitResult result = service.calculate(
                 Set.of("plage", "tropical"),

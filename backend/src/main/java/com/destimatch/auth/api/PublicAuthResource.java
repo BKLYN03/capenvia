@@ -1,8 +1,11 @@
 package com.destimatch.auth.api;
 
+import com.destimatch.auth.api.dto.request.ForgotPasswordRequest;
 import com.destimatch.auth.api.dto.request.LoginRequest;
 import com.destimatch.auth.api.dto.request.RegisterRequest;
+import com.destimatch.auth.api.dto.request.ResetPasswordRequest;
 import com.destimatch.auth.api.dto.response.AuthResponse;
+import com.destimatch.auth.api.dto.response.PasswordResetResponse;
 import com.destimatch.auth.service.AuthService;
 import com.destimatch.users.api.dto.response.UserResponse;
 import com.destimatch.users.domain.User;
@@ -52,6 +55,20 @@ public class PublicAuthResource {
     @PermitAll
     public AuthResponse login(@Valid LoginRequest request) {
         return authService.login(request);
+    }
+
+    @POST
+    @Path("/password/forgot")
+    @PermitAll
+    public PasswordResetResponse requestPasswordReset(@Valid ForgotPasswordRequest request) {
+        return authService.requestPasswordReset(request);
+    }
+
+    @POST
+    @Path("/password/reset")
+    @PermitAll
+    public PasswordResetResponse resetPassword(@Valid ResetPasswordRequest request) {
+        return authService.resetPassword(request);
     }
 
     @GET

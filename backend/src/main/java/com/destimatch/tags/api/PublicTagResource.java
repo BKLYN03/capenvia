@@ -2,6 +2,7 @@ package com.destimatch.tags.api;
 
 import com.destimatch.tags.api.dto.response.PublicTagResponse;
 import com.destimatch.tags.service.TagService;
+import com.destimatch.tags.service.PublicTagAvailability;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -23,6 +24,7 @@ public class PublicTagResource {
     public List<PublicTagResponse> list() {
         return service.listAll()
                 .stream()
+                .filter(tag -> PublicTagAvailability.isSelectable(tag.slug))
                 .map(PublicTagResponse::from)
                 .toList();
     }

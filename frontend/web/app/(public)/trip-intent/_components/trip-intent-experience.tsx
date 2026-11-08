@@ -66,6 +66,7 @@ import {
   isVisibleTripIntentTag,
   selectionGuidance,
 } from "@/lib/trip-intent/tag-selection";
+import { getTagCategoryLabel } from "@/lib/tags/categories";
 
 type TravelerType = "solo" | "couple" | "family" | "friends";
 type BudgetLevel = "low" | "medium" | "high" | "premium";
@@ -318,15 +319,6 @@ const MATCHING_LOADING_MESSAGES = [
   "Préparation des explications…",
   "Classement des meilleurs matchs…",
 ];
-
-const TAG_CATEGORY_LABELS: Record<string, string> = {
-  activity: "Activités",
-  ambiance: "Ambiances",
-  climate: "Climat",
-  rhythm: "Style de séjour",
-  audience: "Profil voyageur",
-  constraint: "Contraintes",
-};
 
 const AUDIENCE_TAG_SLUGS = new Set([
   "solo",
@@ -1051,7 +1043,7 @@ export function TripIntentExperience({
                 <div key={category}>
                   <div className="mb-3 flex items-center gap-2">
                     <h3 className="text-sm font-semibold">
-                      {TAG_CATEGORY_LABELS[category] ?? category}
+                      {getTagCategoryLabel(category)}
                     </h3>
 
                     <Badge variant="outline">{categoryTags.length}</Badge>

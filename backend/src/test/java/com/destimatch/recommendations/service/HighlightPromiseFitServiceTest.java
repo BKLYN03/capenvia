@@ -15,6 +15,16 @@ class HighlightPromiseFitServiceTest {
     private final HighlightPromiseFitService service = new HighlightPromiseFitService();
 
     @Test
+    void sunAloneDoesNotImplyABeachIntent() {
+        var highlights = List.of(highlight("Plage", "plage", "mer"));
+        var sun = service.calculate(Set.of("soleil"), highlights);
+        assertEquals(0, sun.score());
+        assertTrue(sun.reasons().isEmpty());
+        var beach = service.calculate(Set.of("soleil", "plage"), highlights);
+        assertTrue(beach.reasons().contains("Expériences balnéaires concrètes disponibles"));
+    }
+
+    @Test
     void shouldRewardCultureIntentWithCulturalHighlights() {
         HighlightPromiseFitResult result = service.calculate(
                 Set.of("culture"),
@@ -42,6 +52,25 @@ class HighlightPromiseFitServiceTest {
 
         assertTrue(result.score() > 0);
         assertTrue(result.reasons().contains("Expériences concrètes autour de la gastronomie"));
+    }
+
+    @Test
+    void budgetTagsAloneDoNotImplyGastronomy() {
+        var highlights = List.of(highlight("Marché Jean-Talon", "Marché gourmand", "Gastronomie"));
+        for (String tag : List.of("petit-budget", "budget-moyen", "premium")) {
+            var result = service.calculate(Set.of(tag), highlights);
+            assertEquals(0, result.score(), tag);
+            assertTrue(result.reasons().isEmpty(), tag);
+        }
+    }
+
+    @Test
+    void budgetWithGastronomyStillRewardsGastronomyOnlyOnce() {
+        var highlights = List.of(highlight("Marché Jean-Talon", "Marché gourmand", "Gastronomie"));
+        var gastronomy = service.calculate(Set.of("gastronomie"), highlights);
+        var combined = service.calculate(Set.of("gastronomie", "petit-budget", "budget-moyen"), highlights);
+        assertEquals(3, gastronomy.score());
+        assertEquals(gastronomy, combined);
     }
 
     @Test

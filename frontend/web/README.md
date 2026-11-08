@@ -29,50 +29,40 @@ frontend/web/
 
 Les principaux parcours couvrent le catalogue, les fiches de destination, les préférences de voyage, les résultats de recommandation, les guides, l’espace utilisateur et l’administration. Leur présence dans le code ou dans le build ne signifie pas que chaque parcours a été testé de bout en bout.
 
-## Environnement local documenté
-
-Les commandes ci-dessous sont à lancer **depuis la racine du dépôt CapEnvia**. Le lanceur se place dans `frontend/web/` et charge la configuration locale privée.
-
-Prérequis : Node.js/npm, Python 3 et une configuration locale déjà préparée. Node.js 24 est utilisé pour le parcours de tests Node du projet.
-
-Le lanceur ne crée ni `~/.config/capenvia-local/runtime.json`, ni les autres éléments privés du développement local. Un nouveau clone exige leur préparation préalable ; ne pas copier les secrets d’un autre environnement. Voir le [guide local](../../docs/capenvia-local.md).
+## Environnement local
 
 | Élément | Adresse locale |
 | --- | --- |
-| Interface | `http://127.0.0.1:3001` |
-| API | `http://127.0.0.1:8081` |
-
-Dans ce parcours, utiliser `127.0.0.1` et non l’ancien couple `localhost:3000` / `localhost:8080`.
+| Interface | `http://localhost:3000` |
+| API | `http://localhost:8080` |
 
 ## Installer et développer
 
-Installation :
+Depuis `frontend/web/`, installer les dépendances :
 
 ```bash
-python3 scripts/capenvia-local.py frontend npm ci
+npm ci
 ```
 
-Serveur de développement :
+Lancer l’interface :
 
 ```bash
-python3 scripts/capenvia-local.py frontend npm run dev -- --hostname 127.0.0.1 --port 3001
+npm run dev
 ```
 
-L’API doit être active sur l’adresse configurée pour les parcours qui chargent des données. Ne pas démarrer simultanément le serveur de développement et le serveur de production sur le même port.
+Next.js écoute sur le port `3000` par défaut. L’API doit être active sur l’adresse configurée pour les parcours qui chargent des données.
 
 ## Vérifier le frontend
 
-Depuis la racine du dépôt :
+Depuis `frontend/web/` :
 
 ```bash
-python3 scripts/capenvia-local.py frontend sh -c 'node --test scripts/*.test.mjs'
-python3 scripts/capenvia-local.py frontend npm run lint
-python3 scripts/capenvia-local.py frontend npx --no-install tsc --noEmit
-python3 scripts/capenvia-local.py frontend npm run build
-python3 scripts/capenvia-local.py frontend npm audit --omit=dev
+node --test scripts/*.test.mjs
+npm run lint
+npx --no-install tsc --noEmit
+npm run build
+npm audit --omit=dev
 ```
-
-Le `sh -c` fait développer le glob des tests dans le répertoire frontend choisi par le lanceur.
 
 Les tests couvrent notamment les budgets et conversions de référence, les libellés, les photos et crédits autorisés, les cartes, la reprise d’état, la marque et les liens de transport. Ce sont des tests de logique et des garde-fous de régression, pas une recette navigateur complète.
 
@@ -82,16 +72,16 @@ L’audit hors développement était à zéro lors du contrôle initial, mais l�
 
 ## Construire et lancer la version optimisée
 
-Arrêter le serveur frontend avant sa reconstruction :
+Construire :
 
 ```bash
-python3 scripts/capenvia-local.py frontend npm run build
+npm run build
 ```
 
-Puis lancer le résultat :
+Puis lancer le résultat optimisé :
 
 ```bash
-python3 scripts/capenvia-local.py frontend npm run start -- --hostname 127.0.0.1 --port 3001
+npm run start
 ```
 
 `npm run start` ne construit pas l’application : il utilise le build existant.
@@ -100,11 +90,11 @@ python3 scripts/capenvia-local.py frontend npm run start -- --hostname 127.0.0.1
 
 | Variable | Rôle dans le parcours actuel |
 | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | Adresse de l’API, ici `http://127.0.0.1:8081` |
+| `NEXT_PUBLIC_API_BASE_URL` | Adresse de l’API, ici `http://localhost:8080` |
 | `NEXT_PUBLIC_MAP_STYLE_URL` | URL du style MapLibre, à configurer explicitement |
 | `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Réglage du service Google encore utilisé pour le géocodage, distinct du rendu MapLibre |
 
-Le fichier `frontend/web/.env.local` est ignoré par Git. Dans le parcours avec le lanceur, les variables qu’il injecte depuis la configuration privée prennent le dessus sur celles du fichier `.env.local`. Ne pas modifier uniquement ce fichier en supposant que cela remplace les valeurs injectées.
+Le fichier `frontend/web/.env.local` est ignoré par Git et fixe l’URL d’API locale. Après sa modification, redémarrer le serveur Next.js.
 
 Les variables `NEXT_PUBLIC_*` sont publiques : ne jamais y placer un mot de passe de base, une clé privée JWT ou une clé serveur Gemini.
 

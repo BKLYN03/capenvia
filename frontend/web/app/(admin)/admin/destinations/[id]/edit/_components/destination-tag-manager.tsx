@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getTagCategoryLabel } from "@/lib/tags/categories";
 
 type DestinationTagManagerProps = {
   destinationId: string;
@@ -203,7 +204,10 @@ export function DestinationTagManager({
                 className="h-10 w-full rounded-md border bg-white px-3 text-sm"
               >
                 {Object.entries(groupedTags).map(([category, tags]) => (
-                  <optgroup key={category} label={category}>
+                  <optgroup
+                    key={category}
+                    label={getTagCategoryLabel(category) ?? category}
+                  >
                     {tags.map((tag) => (
                       <option key={tag.id} value={tag.id}>
                         {tag.name}

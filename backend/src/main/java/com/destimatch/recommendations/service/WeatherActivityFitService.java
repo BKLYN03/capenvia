@@ -13,8 +13,7 @@ public class WeatherActivityFitService {
 
     private static final Set<String> BEACH_ACTIVITY_TAGS = Set.of(
             "plage",
-            "tropical",
-            "soleil"
+            "tropical"
     );
 
     private static final Set<String> OUTDOOR_ACTIVITY_TAGS = Set.of(

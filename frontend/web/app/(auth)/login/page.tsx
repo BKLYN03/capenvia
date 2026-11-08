@@ -130,7 +130,12 @@ export default function LoginPage() {
               </div>
 
               <div className="auth-field">
-                <label htmlFor="auth-password">Mot de passe</label>
+                <div className="auth-label-row">
+                  <label htmlFor="auth-password">Mot de passe</label>
+                  <Link className="auth-forgot-link" href="/forgot-password">
+                    Mot de passe oublié ?
+                  </Link>
+                </div>
 
                 <div className="auth-password">
                   <input
@@ -410,6 +415,14 @@ const AUTH_STYLES = `
   display: block;
   font-size: 14px;
   font-weight: 500;
+}
+
+.auth-forgot-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7843CF !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
 }
 
 .auth-optional,

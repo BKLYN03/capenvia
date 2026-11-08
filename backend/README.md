@@ -25,24 +25,13 @@ backend/
 
 Les noms `com.destimatch`, `destimatch-backend` et les paramètres `destimatch.*` sont encore des identifiants techniques du projet. L’issuer JWT reste également inchangé à ce stade. Ne pas les renommer à l’aveugle pour les aligner sur la marque.
 
-## Environnement local documenté
+## Environnement local
 
-Les commandes ci-dessous sont à lancer **depuis la racine du dépôt CapEnvia**, pas depuis `backend/`. Le lanceur choisit lui-même le répertoire backend et charge la configuration privée.
+Lancer directement les commandes Maven depuis `backend/`. Quarkus écoute sur le port `8080` par défaut. Pour le parcours complet, la base PostgreSQL locale doit être disponible sur `localhost:5432` avec les identifiants configurés dans `application.properties` ou dans l’environnement.
 
-Prérequis : Java 21, Python 3, Docker/Compose pour PostgreSQL et une configuration locale déjà préparée dans `~/.config/capenvia-local/`.
+Mailpit, s’il est lancé avec le service Compose local, reçoit les messages de développement sur `localhost:1025` et les affiche sur `http://localhost:8025`. Le profil Quarkus `dev` utilise ces paramètres automatiquement et désactive le mode mail simulé. Mailpit capture les e-mails sans les transmettre aux destinataires.
 
-Le lanceur ne crée pas cette configuration. Sur un nouveau clone, les clés, le mot de passe et le fichier `runtime.json` doivent d’abord être préparés pour le chemin de ce dépôt ; cette initialisation n’est pas encore un outil autonome versionné. Voir le [guide local](../docs/capenvia-local.md) et le [README principal](../README.md).
-
-| Élément | Valeur locale |
-| --- | --- |
-| API | `http://127.0.0.1:8081` |
-| PostgreSQL | `127.0.0.1:5433` |
-| Base et utilisateur | `capenvia_local` |
-| Projet Compose | `capenvia-local` |
-| Volume dédié | `capenvia-local_postgres_data` |
-| Origine du frontend | `http://127.0.0.1:3001` |
-
-Ce parcours Linux/WSL cible le socket Docker local `/var/run/docker.sock`, pas un contexte Docker distant.
+Voir le [guide de développement local](../docs/capenvia-local.md) et le [README principal](../README.md).
 
 ## Configuration requise
 
@@ -59,10 +48,25 @@ Les propriétés de connexion et de clés JWT n’ont plus de repli vers l’anc
 | `DESTIMATCH_AI_REVIEWS_ENABLED` | Activation de l’analyse IA des avis |
 | `GEMINI_API_KEY` | Clé du service Gemini, nécessaire lors de son utilisation |
 | `DESTIMATCH_CONTEXT_OPEN_METEO_ENABLED` | Activation des appels de contexte Open-Meteo |
+| `SMTP_HOST`, `SMTP_PORT` | Serveur SMTP et port d’envoi (587 par défaut) |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | Identifiants SMTP, si requis par le fournisseur |
+| `SMTP_FROM`, `SMTP_START_TLS` | Adresse expéditrice et mode TLS SMTP |
+| `FRONTEND_BASE_URL` | Origine de l’interface utilisée dans le lien de réinitialisation |
+| `PASSWORD_RESET_EMAIL_PROVIDER` | Fournisseur des e-mails de récupération : `smtp` (défaut) ou `emailjs` |
+| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID` | Identifiants du service et du modèle EmailJS |
+| `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` | Clés EmailJS ; garder la clé privée uniquement côté backend |
 
-Le lanceur local fournit aussi les variables Quarkus/SmallRye correspondantes, l’adresse d’écoute et le port. Il retire certaines anciennes variables applicatives et options JVM héritées pour limiter les confusions avec l’environnement précédent.
+### Récupération du mot de passe
 
-Les clés et le fichier `runtime.json` restent hors Git. Ce fichier doit être accessible au propriétaire seulement (`0600`) et doit correspondre au chemin du dépôt ; ne jamais le joindre à un rapport de diagnostic.
+Les routes publiques `POST /api/auth/password/forgot` et `POST /api/auth/password/reset` envoient un lien à usage unique, valable 30 minutes. Quand l’envoi réussit, la réponse à la demande est identique que l’adresse corresponde ou non à un compte. Le jeton est conservé sous forme hachée ; le jeton brut reste dans le fragment de l’URL, qui n’est pas transmis au serveur web. Les erreurs d’envoi sont journalisées et renvoyées sous la forme d’une erreur générique 503.
+
+Avec le fournisseur `smtp`, l’e-mail utilise le modèle HTML/texte du code. Le profil de développement local utilise Mailpit sans authentification ni TLS : les messages se consultent sur `http://localhost:8025` et ne sont pas livrés aux adresses réelles.
+
+Pour utiliser un modèle EmailJS, créer un modèle qui adresse le message à `{{to_email}}` et place `{{reset_url}}` dans le lien de réinitialisation. Configurer `PASSWORD_RESET_EMAIL_PROVIDER=emailjs`, puis les quatre variables EmailJS listées ci-dessus dans l’environnement du backend. Le sujet et la présentation sont alors gérés dans EmailJS. Désactiver l’historique des variables du modèle si l’option est disponible, car `reset_url` contient un jeton temporaire. Ne jamais placer la clé privée dans le frontend, dans Git ou dans un message.
+
+Pour revenir à SMTP/Mailpit, utiliser `PASSWORD_RESET_EMAIL_PROVIDER=smtp` (ou retirer la variable). Pour un vrai envoi SMTP, configurer un fournisseur SMTP et `FRONTEND_BASE_URL` ; STARTTLS est requis par défaut.
+
+Pour conserver les identifiants EmailJS en local sans les saisir à chaque terminal, remplir `backend/.env` (un modèle est fourni dans `.env.example`). Quarkus lit ce fichier quand `./mvnw quarkus:dev` est lancé depuis `backend/`. Le fichier `.env` est ignoré par Git : ne pas le forcer dans un commit. En production, renseigner les mêmes variables dans le gestionnaire de secrets de la plateforme d’hébergement, pas dans ce fichier.
 
 ### IA et météo optionnelles
 
@@ -72,48 +76,31 @@ L’absence de clé Gemini ne bloque plus le démarrage lorsque l’analyse IA e
 
 L’analyse des avis est distincte du classement des destinations. Réactiver un service externe suppose de vérifier sa configuration, ses quotas et le traitement des données concernées.
 
-## Démarrer PostgreSQL
+## Démarrer les services locaux
 
-Après contrôle des ports et du volume dédié :
+Depuis la racine du dépôt, démarrer PostgreSQL et Mailpit avec Docker Compose :
 
 ```bash
-python3 scripts/capenvia-local.py db config --quiet
-python3 scripts/capenvia-local.py db up -d --wait
+docker compose -f infra/compose/docker-compose.yml up -d postgres mailpit
 ```
 
-Ne pas utiliser `docker compose config` sans `--quiet`, car la configuration interpolée contient le mot de passe. Ne pas utiliser une suppression de volume comme procédure de dépannage.
+Ouvrir `http://localhost:8025` pour consulter les e-mails capturés.
 
 ## Tester, construire et lancer
 
-Tests seuls :
+Depuis `backend/` :
 
 ```bash
-python3 scripts/capenvia-local.py backend ./mvnw test
+./mvnw test
 ```
 
-Packaging JVM avec les tests :
+Développement :
 
 ```bash
-python3 scripts/capenvia-local.py backend ./mvnw package
+./mvnw quarkus:dev
 ```
 
-Lancement de l’artefact construit :
-
-```bash
-python3 scripts/capenvia-local.py backend java -jar target/quarkus-app/quarkus-run.jar
-```
-
-Le packaging est un **fast-jar** : conserver tout le dossier `target/quarkus-app/`, notamment ses bibliothèques. Copier uniquement `quarkus-run.jar` ne suffit pas.
-
-Le profil Quarkus `prod` affiché au lancement du JAR désigne le mode d’exécution du framework ; avec ces réglages, l’application reste locale. Ce message ne prouve pas un déploiement de production.
-
-### Variante de développement
-
-À la place du JAR, et sans autre API déjà active sur le port `8081` :
-
-```bash
-python3 scripts/capenvia-local.py backend ./mvnw quarkus:dev
-```
+L’API est disponible sur `http://localhost:8080`.
 
 Le parcours JVM est celui vérifié dans cet environnement. La compilation native n’est pas couverte par les présentes instructions.
 
@@ -123,7 +110,6 @@ Flyway applique les migrations de `src/main/resources/db/migration/`. Le premier
 
 - Ne pas modifier une migration déjà appliquée pour faire disparaître un avertissement d’espacement ou un échec de validation.
 - Ajouter une nouvelle migration pour une évolution de schéma ou de données.
-- Ne pas pointer le lanceur local vers une base existante d’un autre environnement.
 - Prévoir sauvegarde, validation et reprise séparément avant une migration distante.
 
 La réussite des 145 tests de l’instantané initial et du packaging ne remplace pas des tests d’intégration complets, une recette des parcours authentifiés ou une validation de migration sur une base de production.

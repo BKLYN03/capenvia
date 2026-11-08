@@ -4,6 +4,15 @@
   color: #371847;
   font: inherit;
 }
+.wrapper.fill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.fallback.fill {
+  flex: 1;
+}
 .frame {
   position: relative;
   height: 420px;
@@ -12,6 +21,11 @@
   border: 1px solid #cdbfd4;
   border-radius: 8px;
   background: #fff8f2;
+}
+.fill .frame {
+  flex: 1;
+  height: auto;
+  min-height: 420px;
 }
 .compact .frame {
   height: 280px;
@@ -80,7 +94,7 @@
   box-sizing: border-box;
   width: 44px;
   min-width: 44px;
-  height: 48px;
+  height: 56px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -95,22 +109,44 @@ button.marker {
 .markerGraphic {
   display: block;
   width: 44px;
-  height: 48px;
+  height: 56px;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 2px 2px #37184738);
+  filter: drop-shadow(0 2px 3px #37184742);
 }
 
-.markerShape {
-  fill: #fff;
+.markerNeedle {
+  fill: none;
   stroke: #371847;
   stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.markerTip {
+  fill: #371847;
+  stroke: #fff;
+  stroke-width: 0.6;
   stroke-linejoin: round;
 }
 
-.markerLabel {
+.markerShape {
   fill: #371847;
-  font: 700 14px Inter, Arial, sans-serif;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.markerCore {
+  fill: #e65348;
+}
+
+.markerHighlight {
+  fill: #fff;
+  opacity: 0.5;
+}
+
+.markerLabel {
+  fill: #fff;
+  font: 700 11px Inter, Arial, sans-serif;
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -235,10 +271,16 @@ button.marker:focus-visible {
   .frame {
     height: 360px;
   }
+  .fill .frame {
+    min-height: 360px;
+  }
 }
 @media (max-width: 599px) {
   .frame {
     height: 320px;
+  }
+  .fill .frame {
+    min-height: 320px;
   }
   .compact .frame {
     height: 260px;

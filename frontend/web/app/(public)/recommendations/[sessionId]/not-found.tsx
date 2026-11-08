@@ -46,16 +46,16 @@ export default function RecommendationSessionNotFound() {
           </CardContent>
 
           <CardFooter className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild>
+            <Button style={{ height: "44px" }} asChild>
               <Link href="/trip-intent">
-                <RotateCcw className="mr-2 h-4 w-4" />
+                <RotateCcw className="h-4 w-4" />
                 Refaire une recommandation
               </Link>
             </Button>
 
-            <Button asChild variant="outline" className="bg-white/70">
+            <Button style={{ height: "44px" }} asChild variant="outline" className="bg-white/70">
               <Link href="/destinations">
-                <Compass className="mr-2 h-4 w-4" />
+                <Compass className="h-4 w-4" />
                 Voir les destinations
               </Link>
             </Button>

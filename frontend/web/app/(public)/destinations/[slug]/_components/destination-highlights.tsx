@@ -187,6 +187,8 @@ export function DestinationHighlights({
                 onSelect={select}
                 label={`Lieux à découvrir à ${destinationName}`}
                 zoom={13}
+                fill
+                showMarkerNumbers={false}
               />
 
               <p className={styles.legend}>
