@@ -8,6 +8,7 @@ import {
 import type { PublicDestinationHighlight } from "@/lib/api/public";
 import { isValidPosition, openStreetMapUrl } from "@/lib/maps/geometry";
 import styles from "./destination-highlights.module.css";
+import { DestinationContentSource } from "./destination-content-source";
 
 type Highlight = PublicDestinationHighlight;
 
@@ -89,6 +90,12 @@ function HighlightCard({
       )}
 
       {note && <p className={`${styles.note} dd-highlight-note`}>{note}</p>}
+
+      <DestinationContentSource
+        sourceName={highlight.sourceName}
+        sourceUrl={highlight.sourceUrl}
+        verifiedOn={highlight.verifiedOn}
+      />
 
       {mapUrl && (
         <a

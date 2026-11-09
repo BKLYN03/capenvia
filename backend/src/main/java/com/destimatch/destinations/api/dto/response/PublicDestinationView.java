@@ -27,6 +27,9 @@ public record PublicDestinationView(
         Integer aiSignalsReviewCount,
         BigDecimal weightedRating,
         String shortTagline,
+        String sourceName,
+        String sourceUrl,
+        java.time.LocalDate verifiedOn,
         String heroImageUrl,
         String bestPeriod,
         String primaryLanguage,
@@ -93,6 +96,9 @@ public record PublicDestinationView(
                 destination.aiSignalsReviewCount,
                 weightedRating,
                 destination.shortTagline,
+                destination.sourceName,
+                destination.sourceUrl,
+                destination.verifiedOn,
                 destination.heroImageUrl,
                 destination.bestPeriod,
                 destination.primaryLanguage,
@@ -181,7 +187,10 @@ public record PublicDestinationView(
             BigDecimal maxDailyCost,
             String currencyCode,
             String assumptions,
-            Integer position
+            Integer position,
+            String sourceName,
+            String sourceUrl,
+            java.time.LocalDate verifiedOn
     ) {
         public static PublicDestinationBudgetProfileView from(
                 DestinationBudgetProfile profile
@@ -194,7 +203,10 @@ public record PublicDestinationView(
                     profile.maxDailyCost,
                     profile.currencyCode,
                     profile.assumptions,
-                    profile.position
+                    profile.position,
+                    profile.sourceName,
+                    profile.sourceUrl,
+                    profile.verifiedOn
             );
         }
     }
@@ -214,7 +226,10 @@ public record PublicDestinationView(
             Double latitude,
             Double longitude,
             String locationNote,
-            Integer position
+            Integer position,
+            String sourceName,
+            String sourceUrl,
+            java.time.LocalDate verifiedOn
     ) {
         public static PublicDestinationHighlightView from(
                 DestinationHighlight highlight
@@ -234,7 +249,10 @@ public record PublicDestinationView(
                     highlight.latitude,
                     highlight.longitude,
                     highlight.locationNote,
-                    highlight.position
+                    highlight.position,
+                    highlight.sourceName,
+                    highlight.sourceUrl,
+                    highlight.verifiedOn
             );
         }
     }

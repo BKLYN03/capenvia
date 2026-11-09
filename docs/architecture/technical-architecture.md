@@ -48,7 +48,7 @@ Le backend utilise :
 
 | Élément | Choix |
 |---|---|
-| Langage | Java 21 |
+| Langage | Java 25 |
 | Framework | Quarkus |
 | API | REST |
 | ORM | Hibernate ORM |

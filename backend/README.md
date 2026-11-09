@@ -6,7 +6,7 @@ Le backend conserve les règles métier et les données. L’interface web conso
 
 ## Stack et organisation
 
-- Java 21 et Quarkus.
+- Java 25 et Quarkus.
 - API REST et sérialisation JSON.
 - PostgreSQL, Hibernate ORM avec Panache et migrations Flyway.
 - Validation des entrées et authentification JWT.

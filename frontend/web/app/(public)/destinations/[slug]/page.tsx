@@ -24,6 +24,7 @@ import { SaveDestinationButton } from "@/components/public/save-destination-butt
 import { TagHoverBadge } from "@/components/public/tag-hover-badge";
 
 import { DestinationHighlights } from "./_components/destination-highlights";
+import { DestinationContentSource } from "./_components/destination-content-source";
 import { DestinationArrivalPoints } from "./_components/destination-arrival-points";
 import { DestinationImageCarousel } from "./_components/destination-image-carousel";
 import { DestinationMonthlyContextCard } from "./_components/destination-monthly-context-card";
@@ -299,6 +300,12 @@ function BudgetProfiles({
                   BUDGET_DESCRIPTIONS[profile.level]}
               </p>
             )}
+
+            <DestinationContentSource
+              sourceName={profile.sourceName}
+              sourceUrl={profile.sourceUrl}
+              verifiedOn={profile.verifiedOn}
+            />
           </article>
         );
       })}
@@ -527,6 +534,12 @@ export default async function PublicDestinationDetailPage({
               {destination.shortTagline}
             </p>
           )}
+
+          <DestinationContentSource
+            sourceName={destination.sourceName}
+            sourceUrl={destination.sourceUrl}
+            verifiedOn={destination.verifiedOn}
+          />
         </header>
 
         <div className="dd-hero">

@@ -4,6 +4,7 @@ import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -77,6 +78,15 @@ public class Destination extends PanacheEntityBase {
 
     @Column(name = "short_tagline", length = 200)
     public String shortTagline;
+
+    @Column(name = "source_name", length = 160)
+    public String sourceName;
+
+    @Column(name = "source_url", length = 2048)
+    public String sourceUrl;
+
+    @Column(name = "verified_on")
+    public LocalDate verifiedOn;
 
     @Column(name = "hero_image_url", columnDefinition = "TEXT")
     public String heroImageUrl;

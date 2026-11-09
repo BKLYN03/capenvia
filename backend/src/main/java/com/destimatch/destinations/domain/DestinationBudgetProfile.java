@@ -4,6 +4,7 @@ import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -36,6 +37,15 @@ public class DestinationBudgetProfile extends PanacheEntityBase {
 
     @Column(name = "assumptions", columnDefinition = "TEXT")
     public String assumptions;
+
+    @Column(name = "source_name", length = 160)
+    public String sourceName;
+
+    @Column(name = "source_url", length = 2048)
+    public String sourceUrl;
+
+    @Column(name = "verified_on")
+    public LocalDate verifiedOn;
 
     @Column(name = "position", nullable = false)
     public Integer position;

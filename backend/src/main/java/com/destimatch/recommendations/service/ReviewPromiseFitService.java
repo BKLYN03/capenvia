@@ -4,7 +4,6 @@ import com.destimatch.destinations.domain.Destination;
 import com.destimatch.recommendations.service.result.ReviewPromiseFitResult;
 import jakarta.enterprise.context.ApplicationScoped;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

@@ -49,6 +49,9 @@ export type PublicDestinationBudgetProfile = {
   currencyCode: string;
   assumptions: string | null;
   position: number;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  verifiedOn?: string | null;
 };
 
 export type PublicDestinationHighlight = {
@@ -67,6 +70,9 @@ export type PublicDestinationHighlight = {
   latitude: number | null;
   longitude: number | null;
   locationNote: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  verifiedOn?: string | null;
 };
 
 export type PublicDestinationArrivalPoint = {
@@ -101,6 +107,9 @@ export type PublicDestination = {
   aiSignalsReviewCount: number | null;
   weightedRating: number | null;
   shortTagline: string | null;
+  sourceName?: string | null;
+  sourceUrl?: string | null;
+  verifiedOn?: string | null;
   heroImageUrl: string | null;
   bestPeriod: string | null;
   primaryLanguage: string | null;

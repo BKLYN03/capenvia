@@ -6,3 +6,15 @@ README.md
 .env
 .env.*
 *.pem
+
+# Expose only Quarkus packaging outputs consumed by the container Dockerfiles.
+!target/
+target/*
+!target/quarkus-app/
+!target/quarkus-app/**
+!target/lib/
+!target/lib/**
+!target/*-runner.jar
+
+# Keep private/public key material excluded from the Docker build context.
+target/**/*.pem

@@ -3,6 +3,7 @@ package com.destimatch.destinations.domain;
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -56,6 +57,15 @@ public class DestinationHighlight extends PanacheEntityBase {
 
     @Column(name = "location_note", length = 255)
     public String locationNote;
+
+    @Column(name = "source_name", length = 160)
+    public String sourceName;
+
+    @Column(name = "source_url", length = 2048)
+    public String sourceUrl;
+
+    @Column(name = "verified_on")
+    public LocalDate verifiedOn;
 
     @Column(name = "position", nullable = false)
     public Integer position;
