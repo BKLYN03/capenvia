@@ -161,5 +161,5 @@ export function formatDailyBudgetExcludingTransport(
     return dailyBudget;
   }
 
-  return `${dailyBudget} · hors transport`;
+  return `${dailyBudget} · hors transport international`;
 }

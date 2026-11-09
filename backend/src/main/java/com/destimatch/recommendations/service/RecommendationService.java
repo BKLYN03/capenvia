@@ -1404,7 +1404,7 @@ public class RecommendationService {
                 + formatBudgetLevelLabel(matchingProfile.level)
                 + " autour de "
                 + typicalDailyCost
-                + ", hors transport";
+                + ", hors transport international";
     }
 
     private int calculateSafetyFit(String safetyImportance, String destinationSafety) {

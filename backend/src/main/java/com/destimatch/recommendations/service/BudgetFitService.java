@@ -119,7 +119,7 @@ public class BudgetFitService {
                                     + durationDays
                                     + " jours : environ "
                                     + formattedStayCost
-                                    + " sur place, hors transport"
+                                    + " sur place, hors transport international"
                     )
             );
         }
@@ -132,7 +132,7 @@ public class BudgetFitService {
                 List.of(
                         "Budget sur place à vérifier : environ "
                                 + formattedDailyCost
-                                + ", hors transport"
+                                + ", hors transport international"
                 )
         );
     }

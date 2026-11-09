@@ -78,7 +78,7 @@ test("EUR amount does not get a redundant approximate conversion", () => {
   assert.equal(formatApproxEuroAmount(65, "EUR"), null);
   assert.equal(
     normalizeSpaces(formatDailyBudgetExcludingTransport(65, "EUR", "low")),
-    "65 €/jour · hors transport"
+    "65 €/jour · hors transport international"
   );
 });
 

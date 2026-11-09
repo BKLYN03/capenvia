@@ -398,7 +398,7 @@ export default function MeComparePage() {
                 </div>
 
                 <p className="cp-budget-note cp-small cp-muted">
-                  Budgets moyens généraux sur place, hors transport
+                  Budgets moyens généraux sur place, hors transport international
                   aller-retour. Ils ne reprennent pas le profil budgétaire
                   de votre dernière recherche. Les équivalents en euros
                   sont indicatifs.
