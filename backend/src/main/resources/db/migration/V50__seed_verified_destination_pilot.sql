@@ -569,6 +569,7 @@ WITH arrival_seed (
         )
 )
 INSERT INTO destination_arrival_points (
+    id,
     destination_id,
     kind,
     name,
@@ -580,6 +581,7 @@ INSERT INTO destination_arrival_points (
     position
 )
 SELECT
+    gen_random_uuid(),
     destination.id,
     seed.kind,
     seed.name,
