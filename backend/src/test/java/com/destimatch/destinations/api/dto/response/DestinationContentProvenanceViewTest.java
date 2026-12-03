@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 class DestinationContentProvenanceViewTest {
@@ -25,6 +26,60 @@ class DestinationContentProvenanceViewTest {
         assertEquals(destination.sourceName, view.sourceName());
         assertEquals(destination.sourceUrl, view.sourceUrl());
         assertEquals(destination.verifiedOn, view.verifiedOn());
+    }
+
+    @Test
+    void destinationViewExposesPracticalInformationEvidence() {
+        Destination destination = new Destination();
+        LocalDate verifiedOn = LocalDate.of(2026, 12, 3);
+        destination.averageDailyCostSourceName = "Budget source";
+        destination.averageDailyCostSourceUrl = "https://example.org/cost";
+        destination.averageDailyCostVerifiedOn = verifiedOn;
+        destination.bestPeriodSourceName = "Climate source";
+        destination.bestPeriodSourceUrl = "https://example.org/period";
+        destination.bestPeriodVerifiedOn = verifiedOn;
+        destination.languageSourceName = "Language source";
+        destination.languageSourceUrl = "https://example.org/language";
+        destination.languageVerifiedOn = verifiedOn;
+        destination.safetySourceName = "Safety source";
+        destination.safetySourceUrl = "https://example.org/safety";
+        destination.safetyVerifiedOn = verifiedOn;
+        destination.visaSourceName = "Visa source";
+        destination.visaSourceUrl = "https://example.org/visa";
+        destination.visaVerifiedOn = verifiedOn;
+
+        var view = PublicDestinationView.from(destination, List.of());
+
+        assertSource(
+                view.averageDailyCostSource(),
+                "Budget source",
+                "https://example.org/cost",
+                verifiedOn
+        );
+        assertSource(
+                view.bestPeriodSource(),
+                "Climate source",
+                "https://example.org/period",
+                verifiedOn
+        );
+        assertSource(
+                view.languageSource(),
+                "Language source",
+                "https://example.org/language",
+                verifiedOn
+        );
+        assertSource(
+                view.safetySource(),
+                "Safety source",
+                "https://example.org/safety",
+                verifiedOn
+        );
+        assertSource(
+                view.visaSource(),
+                "Visa source",
+                "https://example.org/visa",
+                verifiedOn
+        );
     }
 
     @Test
@@ -72,11 +127,28 @@ class DestinationContentProvenanceViewTest {
         assertNull(destination.sourceName());
         assertNull(destination.sourceUrl());
         assertNull(destination.verifiedOn());
+        assertNull(destination.averageDailyCostSource());
+        assertNull(destination.bestPeriodSource());
+        assertNull(destination.languageSource());
+        assertNull(destination.safetySource());
+        assertNull(destination.visaSource());
         assertNull(budget.sourceName());
         assertNull(budget.sourceUrl());
         assertNull(budget.verifiedOn());
         assertNull(highlight.sourceName());
         assertNull(highlight.sourceUrl());
         assertNull(highlight.verifiedOn());
+    }
+
+    private void assertSource(
+            PublicDestinationView.PublicDestinationContentSourceView source,
+            String expectedName,
+            String expectedUrl,
+            LocalDate expectedDate
+    ) {
+        assertNotNull(source);
+        assertEquals(expectedName, source.sourceName());
+        assertEquals(expectedUrl, source.sourceUrl());
+        assertEquals(expectedDate, source.verifiedOn());
     }
 }

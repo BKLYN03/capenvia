@@ -46,6 +46,15 @@ public class Destination extends PanacheEntityBase {
     @Column(name = "average_daily_cost", precision = 10, scale = 2)
     public BigDecimal averageDailyCost;
 
+    @Column(name = "average_daily_cost_source_name", length = 160)
+    public String averageDailyCostSourceName;
+
+    @Column(name = "average_daily_cost_source_url", length = 2048)
+    public String averageDailyCostSourceUrl;
+
+    @Column(name = "average_daily_cost_verified_on")
+    public LocalDate averageDailyCostVerifiedOn;
+
     @Column(name = "budget_level", length = 50)
     public String budgetLevel;
 
@@ -94,11 +103,29 @@ public class Destination extends PanacheEntityBase {
     @Column(name = "best_period", length = 255)
     public String bestPeriod;
 
+    @Column(name = "best_period_source_name", length = 160)
+    public String bestPeriodSourceName;
+
+    @Column(name = "best_period_source_url", length = 2048)
+    public String bestPeriodSourceUrl;
+
+    @Column(name = "best_period_verified_on")
+    public LocalDate bestPeriodVerifiedOn;
+
     @Column(name = "primary_language", length = 100)
     public String primaryLanguage;
 
     @Column(name = "spoken_languages", columnDefinition = "TEXT")
     public String spokenLanguages;
+
+    @Column(name = "language_source_name", length = 160)
+    public String languageSourceName;
+
+    @Column(name = "language_source_url", length = 2048)
+    public String languageSourceUrl;
+
+    @Column(name = "language_verified_on")
+    public LocalDate languageVerifiedOn;
 
     @Column(name = "currency_code", length = 3)
     public String currencyCode;
@@ -109,6 +136,15 @@ public class Destination extends PanacheEntityBase {
     @Column(name = "safety_level", length = 50)
     public String safetyLevel;
 
+    @Column(name = "safety_source_name", length = 160)
+    public String safetySourceName;
+
+    @Column(name = "safety_source_url", length = 2048)
+    public String safetySourceUrl;
+
+    @Column(name = "safety_verified_on")
+    public LocalDate safetyVerifiedOn;
+
     @Column(name = "english_proficiency", length = 50)
     public String englishProficiency;
 
@@ -117,6 +153,15 @@ public class Destination extends PanacheEntityBase {
 
     @Column(name = "visa_info", columnDefinition = "TEXT")
     public String visaInfo;
+
+    @Column(name = "visa_source_name", length = 160)
+    public String visaSourceName;
+
+    @Column(name = "visa_source_url", length = 2048)
+    public String visaSourceUrl;
+
+    @Column(name = "visa_verified_on")
+    public LocalDate visaVerifiedOn;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     public LocalDateTime createdAt;

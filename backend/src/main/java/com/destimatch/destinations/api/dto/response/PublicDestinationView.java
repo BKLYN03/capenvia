@@ -18,6 +18,7 @@ public record PublicDestinationView(
         Double latitude,
         Double longitude,
         BigDecimal averageDailyCost,
+        PublicDestinationContentSourceView averageDailyCostSource,
         String budgetLevel,
         BigDecimal ratingAverage,
         Integer reviewCount,
@@ -32,14 +33,18 @@ public record PublicDestinationView(
         java.time.LocalDate verifiedOn,
         String heroImageUrl,
         String bestPeriod,
+        PublicDestinationContentSourceView bestPeriodSource,
         String primaryLanguage,
         String spokenLanguages,
+        PublicDestinationContentSourceView languageSource,
         String currencyCode,
         String timeZone,
         String safetyLevel,
+        PublicDestinationContentSourceView safetySource,
         String englishProficiency,
         Boolean visaRequiredForFr,
         String visaInfo,
+        PublicDestinationContentSourceView visaSource,
         List<PublicDestinationTagView> tags,
         List<PublicDestinationImageView> images,
         List<PublicDestinationBudgetProfileView> budgetProfiles,
@@ -87,6 +92,10 @@ public record PublicDestinationView(
                 destination.latitude,
                 destination.longitude,
                 destination.averageDailyCost,
+                contentSource(
+                        destination.averageDailyCostSourceName,
+                        destination.averageDailyCostSourceUrl,
+                        destination.averageDailyCostVerifiedOn),
                 destination.budgetLevel,
                 destination.ratingAverage,
                 destination.reviewCount,
@@ -101,14 +110,30 @@ public record PublicDestinationView(
                 destination.verifiedOn,
                 destination.heroImageUrl,
                 destination.bestPeriod,
+                contentSource(
+                        destination.bestPeriodSourceName,
+                        destination.bestPeriodSourceUrl,
+                        destination.bestPeriodVerifiedOn),
                 destination.primaryLanguage,
                 destination.spokenLanguages,
+                contentSource(
+                        destination.languageSourceName,
+                        destination.languageSourceUrl,
+                        destination.languageVerifiedOn),
                 destination.currencyCode,
                 destination.timeZone,
                 destination.safetyLevel,
+                contentSource(
+                        destination.safetySourceName,
+                        destination.safetySourceUrl,
+                        destination.safetyVerifiedOn),
                 destination.englishProficiency,
                 destination.visaRequiredForFr,
                 destination.visaInfo,
+                contentSource(
+                        destination.visaSourceName,
+                        destination.visaSourceUrl,
+                        destination.visaVerifiedOn),
                 destinationTags.stream()
                         .map(PublicDestinationTagView::from)
                         .toList(),
@@ -127,6 +152,23 @@ public record PublicDestinationView(
                         .map(PublicDestinationArrivalPointView::from).toList()
         );
     }
+
+    private static PublicDestinationContentSourceView contentSource(
+            String sourceName,
+            String sourceUrl,
+            java.time.LocalDate verifiedOn
+    ) {
+        if (sourceName == null && sourceUrl == null && verifiedOn == null) {
+            return null;
+        }
+        return new PublicDestinationContentSourceView(sourceName, sourceUrl, verifiedOn);
+    }
+
+    public record PublicDestinationContentSourceView(
+            String sourceName,
+            String sourceUrl,
+            java.time.LocalDate verifiedOn
+    ) {}
 
     public record PublicDestinationArrivalPointView(
             UUID id, String kind, String name, String code, String accessNote,

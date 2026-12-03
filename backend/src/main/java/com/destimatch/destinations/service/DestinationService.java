@@ -134,21 +134,56 @@ public class DestinationService {
         if (req.continent() != null) destination.continent = req.continent();
         if (req.latitude() != null) destination.latitude = req.latitude();
         if (req.longitude() != null) destination.longitude = req.longitude();
-        if (req.averageDailyCost() != null) destination.averageDailyCost = req.averageDailyCost();
+        if (req.averageDailyCost() != null) {
+            if (hasChanged(req.averageDailyCost(), destination.averageDailyCost)) {
+                clearAverageDailyCostSource(destination);
+            }
+            destination.averageDailyCost = req.averageDailyCost();
+        }
         if (req.budgetLevel() != null) destination.budgetLevel = req.budgetLevel();
         if (req.published() != null) destination.published = req.published();
 
         if (req.shortTagline() != null) destination.shortTagline = req.shortTagline();
         if (req.heroImageUrl() != null) destination.heroImageUrl = req.heroImageUrl();
-        if (req.bestPeriod() != null) destination.bestPeriod = req.bestPeriod();
-        if (req.primaryLanguage() != null) destination.primaryLanguage = req.primaryLanguage();
-        if (req.spokenLanguages() != null) destination.spokenLanguages = req.spokenLanguages();
-        if (req.currencyCode() != null) destination.currencyCode = req.currencyCode();
+        if (req.bestPeriod() != null) {
+            if (hasChanged(req.bestPeriod(), destination.bestPeriod)) {
+                clearBestPeriodSource(destination);
+            }
+            destination.bestPeriod = req.bestPeriod();
+        }
+        if (req.primaryLanguage() != null || req.spokenLanguages() != null) {
+            if (hasChanged(req.primaryLanguage(), destination.primaryLanguage)
+                    || hasChanged(req.spokenLanguages(), destination.spokenLanguages)) {
+                clearLanguageSource(destination);
+            }
+            if (req.primaryLanguage() != null) destination.primaryLanguage = req.primaryLanguage();
+            if (req.spokenLanguages() != null) destination.spokenLanguages = req.spokenLanguages();
+        }
+        if (req.currencyCode() != null) {
+            if (hasChanged(req.currencyCode(), destination.currencyCode)) {
+                clearAverageDailyCostSource(destination);
+                if (req.averageDailyCost() == null) {
+                    destination.averageDailyCost = null;
+                }
+            }
+            destination.currencyCode = req.currencyCode();
+        }
         if (req.timeZone() != null) destination.timeZone = req.timeZone();
-        if (req.safetyLevel() != null) destination.safetyLevel = req.safetyLevel();
+        if (req.safetyLevel() != null) {
+            if (hasChanged(req.safetyLevel(), destination.safetyLevel)) {
+                clearSafetySource(destination);
+            }
+            destination.safetyLevel = req.safetyLevel();
+        }
         if (req.englishProficiency() != null) destination.englishProficiency = req.englishProficiency();
-        if (req.visaRequiredForFr() != null) destination.visaRequiredForFr = req.visaRequiredForFr();
-        if (req.visaInfo() != null) destination.visaInfo = req.visaInfo();
+        if (req.visaRequiredForFr() != null || req.visaInfo() != null) {
+            if (hasChanged(req.visaRequiredForFr(), destination.visaRequiredForFr)
+                    || hasChanged(req.visaInfo(), destination.visaInfo)) {
+                clearVisaSource(destination);
+            }
+            if (req.visaRequiredForFr() != null) destination.visaRequiredForFr = req.visaRequiredForFr();
+            if (req.visaInfo() != null) destination.visaInfo = req.visaInfo();
+        }
 
         destination.dataQualityScore = calculateDataQualityScore(destination);
 
@@ -320,6 +355,49 @@ public class DestinationService {
 
     private boolean hasText(String value) {
         return value != null && !value.trim().isEmpty();
+    }
+
+    private boolean hasChanged(String requested, String current) {
+        return requested != null && !requested.equals(current);
+    }
+
+    private boolean hasChanged(Boolean requested, Boolean current) {
+        return requested != null && !requested.equals(current);
+    }
+
+    private boolean hasChanged(BigDecimal requested, BigDecimal current) {
+        return requested != null
+                && (current == null || requested.compareTo(current) != 0);
+    }
+
+    private void clearAverageDailyCostSource(Destination destination) {
+        destination.averageDailyCostSourceName = null;
+        destination.averageDailyCostSourceUrl = null;
+        destination.averageDailyCostVerifiedOn = null;
+    }
+
+    private void clearBestPeriodSource(Destination destination) {
+        destination.bestPeriodSourceName = null;
+        destination.bestPeriodSourceUrl = null;
+        destination.bestPeriodVerifiedOn = null;
+    }
+
+    private void clearLanguageSource(Destination destination) {
+        destination.languageSourceName = null;
+        destination.languageSourceUrl = null;
+        destination.languageVerifiedOn = null;
+    }
+
+    private void clearSafetySource(Destination destination) {
+        destination.safetySourceName = null;
+        destination.safetySourceUrl = null;
+        destination.safetyVerifiedOn = null;
+    }
+
+    private void clearVisaSource(Destination destination) {
+        destination.visaSourceName = null;
+        destination.visaSourceUrl = null;
+        destination.visaVerifiedOn = null;
     }
 
     public DestinationImage findImageById(UUID imageId) {
