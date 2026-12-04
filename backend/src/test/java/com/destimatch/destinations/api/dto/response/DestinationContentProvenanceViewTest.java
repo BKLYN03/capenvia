@@ -35,6 +35,9 @@ class DestinationContentProvenanceViewTest {
         destination.averageDailyCostSourceName = "Budget source";
         destination.averageDailyCostSourceUrl = "https://example.org/cost";
         destination.averageDailyCostVerifiedOn = verifiedOn;
+        destination.coordinatesSourceName = "© OpenStreetMap contributors (ODbL)";
+        destination.coordinatesSourceUrl = "https://www.openstreetmap.org/relation/1";
+        destination.coordinatesVerifiedOn = verifiedOn;
         destination.bestPeriodSourceName = "Climate source";
         destination.bestPeriodSourceUrl = "https://example.org/period";
         destination.bestPeriodVerifiedOn = verifiedOn;
@@ -54,6 +57,12 @@ class DestinationContentProvenanceViewTest {
                 view.averageDailyCostSource(),
                 "Budget source",
                 "https://example.org/cost",
+                verifiedOn
+        );
+        assertSource(
+                view.coordinatesSource(),
+                "© OpenStreetMap contributors (ODbL)",
+                "https://www.openstreetmap.org/relation/1",
                 verifiedOn
         );
         assertSource(
@@ -85,6 +94,7 @@ class DestinationContentProvenanceViewTest {
     @Test
     void budgetProfileViewExposesItsEvidence() {
         DestinationBudgetProfile profile = new DestinationBudgetProfile();
+        profile.geographicScope = "country_or_territory";
         profile.sourceName = "Official visitor guide";
         profile.sourceUrl = "https://example.org/budget";
         profile.verifiedOn = LocalDate.of(2026, 10, 30);
@@ -94,6 +104,7 @@ class DestinationContentProvenanceViewTest {
         assertEquals(profile.sourceName, view.sourceName());
         assertEquals(profile.sourceUrl, view.sourceUrl());
         assertEquals(profile.verifiedOn, view.verifiedOn());
+        assertEquals(profile.geographicScope, view.geographicScope());
     }
 
     @Test
@@ -127,6 +138,7 @@ class DestinationContentProvenanceViewTest {
         assertNull(destination.sourceName());
         assertNull(destination.sourceUrl());
         assertNull(destination.verifiedOn());
+        assertNull(destination.coordinatesSource());
         assertNull(destination.averageDailyCostSource());
         assertNull(destination.bestPeriodSource());
         assertNull(destination.languageSource());

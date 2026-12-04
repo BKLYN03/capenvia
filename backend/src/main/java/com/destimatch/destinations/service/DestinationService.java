@@ -132,8 +132,14 @@ public class DestinationService {
         if (req.countryName() != null) destination.countryName = req.countryName();
         if (req.city() != null) destination.city = req.city();
         if (req.continent() != null) destination.continent = req.continent();
-        if (req.latitude() != null) destination.latitude = req.latitude();
-        if (req.longitude() != null) destination.longitude = req.longitude();
+        if (req.latitude() != null || req.longitude() != null) {
+            if (hasChanged(req.latitude(), destination.latitude)
+                    || hasChanged(req.longitude(), destination.longitude)) {
+                clearCoordinatesSource(destination);
+            }
+            if (req.latitude() != null) destination.latitude = req.latitude();
+            if (req.longitude() != null) destination.longitude = req.longitude();
+        }
         if (req.averageDailyCost() != null) {
             if (hasChanged(req.averageDailyCost(), destination.averageDailyCost)) {
                 clearAverageDailyCostSource(destination);
@@ -171,7 +177,7 @@ public class DestinationService {
         if (req.timeZone() != null) destination.timeZone = req.timeZone();
         if (req.safetyLevel() != null) {
             if (hasChanged(req.safetyLevel(), destination.safetyLevel)) {
-                clearSafetySource(destination);
+                clearSafetyMetadataSource(destination);
             }
             destination.safetyLevel = req.safetyLevel();
         }
@@ -365,6 +371,10 @@ public class DestinationService {
         return requested != null && !requested.equals(current);
     }
 
+    private boolean hasChanged(Double requested, Double current) {
+        return requested != null && !requested.equals(current);
+    }
+
     private boolean hasChanged(BigDecimal requested, BigDecimal current) {
         return requested != null
                 && (current == null || requested.compareTo(current) != 0);
@@ -388,10 +398,16 @@ public class DestinationService {
         destination.languageVerifiedOn = null;
     }
 
-    private void clearSafetySource(Destination destination) {
+    private void clearSafetyMetadataSource(Destination destination) {
         destination.safetySourceName = null;
         destination.safetySourceUrl = null;
         destination.safetyVerifiedOn = null;
+    }
+
+    private void clearCoordinatesSource(Destination destination) {
+        destination.coordinatesSourceName = null;
+        destination.coordinatesSourceUrl = null;
+        destination.coordinatesVerifiedOn = null;
     }
 
     private void clearVisaSource(Destination destination) {

@@ -1325,7 +1325,9 @@ public class RecommendationService {
             return List.of();
         }
 
-        return destinationService.listBudgetProfiles(destination.id);
+        return destinationService.listBudgetProfiles(destination.id).stream()
+                .filter(DestinationBudgetProfile::isCitySpecific)
+                .toList();
     }
 
     private DestinationBudgetProfile findMatchingBudgetProfile(

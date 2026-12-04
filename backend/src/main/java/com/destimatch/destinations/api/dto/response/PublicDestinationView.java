@@ -17,6 +17,7 @@ public record PublicDestinationView(
         String continent,
         Double latitude,
         Double longitude,
+        PublicDestinationContentSourceView coordinatesSource,
         BigDecimal averageDailyCost,
         PublicDestinationContentSourceView averageDailyCostSource,
         String budgetLevel,
@@ -91,6 +92,10 @@ public record PublicDestinationView(
                 destination.continent,
                 destination.latitude,
                 destination.longitude,
+                contentSource(
+                        destination.coordinatesSourceName,
+                        destination.coordinatesSourceUrl,
+                        destination.coordinatesVerifiedOn),
                 destination.averageDailyCost,
                 contentSource(
                         destination.averageDailyCostSourceName,
@@ -230,6 +235,7 @@ public record PublicDestinationView(
             String currencyCode,
             String assumptions,
             Integer position,
+            String geographicScope,
             String sourceName,
             String sourceUrl,
             java.time.LocalDate verifiedOn
@@ -246,6 +252,7 @@ public record PublicDestinationView(
                     profile.currencyCode,
                     profile.assumptions,
                     profile.position,
+                    profile.geographicScope,
                     profile.sourceName,
                     profile.sourceUrl,
                     profile.verifiedOn

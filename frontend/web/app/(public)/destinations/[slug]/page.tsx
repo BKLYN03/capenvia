@@ -18,6 +18,7 @@ import {
   getPublicDestination,
   type PublicDestination,
   type PublicDestinationBudgetProfile,
+  type PublicDestinationContentSource,
 } from "@/lib/api/public";
 
 import { SaveDestinationButton } from "@/components/public/save-destination-button";
@@ -190,16 +191,25 @@ function QuickFact({
   label,
   value,
   note,
+  source,
 }: {
   label: string;
   value: string;
   note?: string;
+  source?: PublicDestinationContentSource | null;
 }) {
   return (
     <div className="dd-quick-fact">
       <dt>{label}</dt>
       <dd>{value}</dd>
       {note && <p>{note}</p>}
+      {source && (
+        <DestinationContentSource
+          sourceName={source.sourceName}
+          sourceUrl={source.sourceUrl}
+          verifiedOn={source.verifiedOn}
+        />
+      )}
     </div>
   );
 }
@@ -298,6 +308,12 @@ function BudgetProfiles({
               <p className="dd-small dd-muted dd-budget-assumptions">
                 {profile.assumptions ??
                   BUDGET_DESCRIPTIONS[profile.level]}
+              </p>
+            )}
+
+            {profile.geographicScope === "country_or_territory" && (
+              <p className="dd-small dd-muted dd-budget-assumptions">
+                Repère national ou territorial, non spécifique à cette ville.
               </p>
             )}
 
@@ -643,7 +659,8 @@ export default async function PublicDestinationDetailPage({
           <QuickFact
             label="Repère de sérénité"
             value={formatSafety(destination.safetyLevel)}
-            note="Les conditions locales restent à vérifier avant le départ."
+            note="Niveau issu du zonage officiel de vigilance, pas d’un indice de criminalité; vérifiez les conditions avant le départ."
+            source={destination.safetySource}
           />
         </dl>
 
@@ -918,6 +935,11 @@ export default async function PublicDestinationDetailPage({
                   <p className="dd-small dd-muted">Repérez la destination et ses environs avant d’organiser vos déplacements.</p>
                   <LocationMap latitude={destination.latitude!} longitude={destination.longitude!} name={destination.name} lazy={false} />
                   <p className="dd-coordinates dd-small dd-muted">Coordonnées : {destination.latitude}, {destination.longitude}</p>
+                  <DestinationContentSource
+                    sourceName={destination.coordinatesSource?.sourceName}
+                    sourceUrl={destination.coordinatesSource?.sourceUrl}
+                    verifiedOn={destination.coordinatesSource?.verifiedOn}
+                  />
                 </>
               ) : (
                 <div className="dd-empty">

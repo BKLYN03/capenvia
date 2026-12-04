@@ -38,6 +38,9 @@ public class DestinationBudgetProfile extends PanacheEntityBase {
     @Column(name = "assumptions", columnDefinition = "TEXT")
     public String assumptions;
 
+    @Column(name = "geographic_scope", nullable = false, length = 32)
+    public String geographicScope;
+
     @Column(name = "source_name", length = 160)
     public String sourceName;
 
@@ -62,6 +65,10 @@ public class DestinationBudgetProfile extends PanacheEntityBase {
             id = UUID.randomUUID();
         }
 
+        if (geographicScope == null) {
+            geographicScope = "city";
+        }
+
         LocalDateTime now = LocalDateTime.now();
 
         if (createdAt == null) {
@@ -78,5 +85,9 @@ public class DestinationBudgetProfile extends PanacheEntityBase {
     @PreUpdate
     void onUpdate() {
         updatedAt = LocalDateTime.now();
+    }
+
+    public boolean isCitySpecific() {
+        return geographicScope == null || "city".equals(geographicScope);
     }
 }

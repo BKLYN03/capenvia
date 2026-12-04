@@ -49,6 +49,7 @@ export type PublicDestinationBudgetProfile = {
   currencyCode: string;
   assumptions: string | null;
   position: number;
+  geographicScope?: string;
   sourceName?: string | null;
   sourceUrl?: string | null;
   verifiedOn?: string | null;
@@ -86,6 +87,12 @@ export type PublicDestinationArrivalPoint = {
   verifiedOn: string;
 };
 
+export type PublicDestinationContentSource = {
+  sourceName: string;
+  sourceUrl: string;
+  verifiedOn: string;
+};
+
 export type PublicDestination = {
   id: string;
   name: string;
@@ -97,6 +104,7 @@ export type PublicDestination = {
   continent: string | null;
   latitude: number | null;
   longitude: number | null;
+  coordinatesSource?: PublicDestinationContentSource | null;
   averageDailyCost: number | null;
   budgetLevel: string | null;
   ratingAverage: number | null;
@@ -117,6 +125,7 @@ export type PublicDestination = {
   currencyCode: string | null;
   timeZone: string | null;
   safetyLevel: string | null;
+  safetySource?: PublicDestinationContentSource | null;
   englishProficiency: string | null;
   visaRequiredForFr: boolean | null;
   visaInfo: string | null;

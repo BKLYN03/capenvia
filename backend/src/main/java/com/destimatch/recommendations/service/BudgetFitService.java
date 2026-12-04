@@ -30,8 +30,9 @@ public class BudgetFitService {
             return destinationLevelFit;
         }
 
-        if (budgetProfiles != null && !budgetProfiles.isEmpty()) {
-            boolean hasMatchingProfile = budgetProfiles.stream()
+        List<DestinationBudgetProfile> cityProfiles = citySpecificProfiles(budgetProfiles);
+        if (!cityProfiles.isEmpty()) {
+            boolean hasMatchingProfile = cityProfiles.stream()
                     .anyMatch(profile -> intentBudget.equals(profile.level));
 
             if (hasMatchingProfile) {
@@ -187,8 +188,9 @@ public class BudgetFitService {
             return false;
         }
 
-        if (budgetProfiles != null && !budgetProfiles.isEmpty()) {
-            boolean hasAffordableProfile = budgetProfiles.stream()
+        List<DestinationBudgetProfile> cityProfiles = citySpecificProfiles(budgetProfiles);
+        if (!cityProfiles.isEmpty()) {
+            boolean hasAffordableProfile = cityProfiles.stream()
                     .anyMatch(profile ->
                             "low".equals(profile.level) || "medium".equals(profile.level)
                     );
@@ -205,8 +207,9 @@ public class BudgetFitService {
             String intentBudget,
             List<DestinationBudgetProfile> budgetProfiles
     ) {
-        if (budgetProfiles != null && !budgetProfiles.isEmpty()) {
-            DestinationBudgetProfile matchingProfile = budgetProfiles.stream()
+        List<DestinationBudgetProfile> cityProfiles = citySpecificProfiles(budgetProfiles);
+        if (!cityProfiles.isEmpty()) {
+            DestinationBudgetProfile matchingProfile = cityProfiles.stream()
                     .filter(profile -> intentBudget.equals(profile.level))
                     .findFirst()
                     .orElse(null);
@@ -227,6 +230,18 @@ public class BudgetFitService {
                 destination.averageDailyCost,
                 destination.currencyCode
         );
+    }
+
+    private List<DestinationBudgetProfile> citySpecificProfiles(
+            List<DestinationBudgetProfile> budgetProfiles
+    ) {
+        if (budgetProfiles == null || budgetProfiles.isEmpty()) {
+            return List.of();
+        }
+
+        return budgetProfiles.stream()
+                .filter(DestinationBudgetProfile::isCitySpecific)
+                .toList();
     }
 
     private int calculateTripBudgetScore(

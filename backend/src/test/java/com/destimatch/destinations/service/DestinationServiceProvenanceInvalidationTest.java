@@ -84,6 +84,29 @@ class DestinationServiceProvenanceInvalidationTest {
         );
     }
 
+    @Test
+    void changingCoordinatesClearsTheirProvenance() {
+        Destination destination = destinationWithSources();
+        destination.latitude = 10.0;
+        destination.longitude = 20.0;
+        destination.coordinatesSourceName = "OpenStreetMap";
+        destination.coordinatesSourceUrl = "https://www.openstreetmap.org/relation/1";
+        destination.coordinatesVerifiedOn = LocalDate.of(2026, 12, 4);
+
+        serviceFor(destination).update(
+                destination.id,
+                coordinatesUpdateRequest(11.0, 21.0)
+        );
+
+        assertEquals(11.0, destination.latitude);
+        assertEquals(21.0, destination.longitude);
+        assertCleared(
+                destination.coordinatesSourceName,
+                destination.coordinatesSourceUrl,
+                destination.coordinatesVerifiedOn
+        );
+    }
+
     private Destination destinationWithSources() {
         Destination destination = new Destination();
         destination.id = UUID.randomUUID();
@@ -164,6 +187,37 @@ class DestinationServiceProvenanceInvalidationTest {
                 null,
                 visaRequiredForFr,
                 visaInfo
+        );
+    }
+
+    private UpdateDestinationRequest coordinatesUpdateRequest(
+            Double latitude,
+            Double longitude
+    ) {
+        return new UpdateDestinationRequest(
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                latitude,
+                longitude,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
         );
     }
 

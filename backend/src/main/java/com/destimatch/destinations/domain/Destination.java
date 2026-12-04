@@ -43,6 +43,15 @@ public class Destination extends PanacheEntityBase {
     @Column(name = "longitude")
     public Double longitude;
 
+    @Column(name = "coordinates_source_name", length = 160)
+    public String coordinatesSourceName;
+
+    @Column(name = "coordinates_source_url", length = 2048)
+    public String coordinatesSourceUrl;
+
+    @Column(name = "coordinates_verified_on")
+    public LocalDate coordinatesVerifiedOn;
+
     @Column(name = "average_daily_cost", precision = 10, scale = 2)
     public BigDecimal averageDailyCost;
 

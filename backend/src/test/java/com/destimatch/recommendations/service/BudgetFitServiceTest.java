@@ -103,6 +103,37 @@ class BudgetFitServiceTest {
     }
 
     @Test
+    void countryLevelProfilesDoNotAffectCityRecommendations() {
+        Destination destination = destination("medium");
+        destination.averageDailyCost = BigDecimal.valueOf(50);
+        destination.currencyCode = "EUR";
+        DestinationBudgetProfile nationalProfile = budgetProfile("medium");
+        nationalProfile.geographicScope = "country_or_territory";
+        nationalProfile.typicalDailyCost = BigDecimal.valueOf(500);
+        nationalProfile.currencyCode = "EUR";
+
+        assertEquals(
+                service.calculateDestinationFit(destination, "medium", List.of()),
+                service.calculateDestinationFit(
+                        destination,
+                        "medium",
+                        List.of(nationalProfile)
+                )
+        );
+
+        TripBudgetFitResult result = service.calculateTripFit(
+                destination,
+                "medium",
+                1,
+                List.of(nationalProfile)
+        );
+        assertEquals(BigDecimal.valueOf(50).setScale(2), result.estimatedDailyCostEur());
+
+        Destination premium = destination("premium");
+        assertTrue(service.isMostlyExpensive(premium, List.of(nationalProfile)));
+    }
+
+    @Test
     void shouldDetectMostlyExpensiveDestinationWithoutAffordableProfiles() {
         Destination destination = destination("premium");
 
